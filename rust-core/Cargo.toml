@@ -1,0 +1,70 @@
+[package]
+name = "penny-core"
+version = "0.1.0"
+edition = "2021"
+description = "Penny Chart logic ported from the Electron main process (pure Rust, no Node or Tauri types)."
+
+[lib]
+name = "penny_core"
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+anyhow = "1"
+scrypt = { version = "0.11", default-features = false, optional = true }
+hkdf = { version = "0.12", optional = true }
+sha2 = { version = "0.10", optional = true }
+aes-gcm = { version = "0.10", optional = true }
+zeroize = { version = "1", optional = true }
+unicode-normalization = { version = "0.1", optional = true }
+reqwest = { version = "0.12", optional = true, default-features = false, features = ["rustls-tls", "gzip", "brotli", "deflate"] }  # http
+base64 = { version = "0.22", optional = true }  # http
+# add module dependencies below, each as optional = true and listed under its feature
+tokio = { version = "1", default-features = false, features = ["sync", "rt", "time"] }  # stage-2 market modules (OnceCell: one job per key); already built for reqwest
+flate2 = { version = "1", optional = true, default-features = false, features = ["zlib-rs"] }  # history_store
+uuid = { version = "1", optional = true, features = ["v4"] }  # history_store
+jiff = { version = "0.2", optional = true }  # history_store
+encoding_rs = { version = "0.8", optional = true }  # stock_news
+
+[features]
+default = ["history_store", "history_coverage", "history_packs", "watch_store", "vault", "data_folders", "layout_store", "app_preferences", "history_location", "error_log", "bundle_files", "http", "market_widgets", "options_chain", "seasonality_data", "previous_close", "sentiment", "yahoo_auth", "desk_services", "financial_data", "fmp_data", "fmp_financials", "sec_data", "sec_financials", "dart_data", "financial_bundle", "research_snapshot", "stock_news", "cftc_cot", "alpaca_history", "yahoo_daily", "crypto_backend", "coin_flow", "breadth_universe", "sctr_universe", "minute_gap", "history_prefetch", "range_download", "api_scheduler", "toss_flow"]
+history_store = ["dep:flate2", "dep:uuid", "dep:sha2", "dep:jiff"]
+history_coverage = ["history_store"]
+history_packs = []
+watch_store = []
+vault = ["dep:scrypt", "dep:hkdf", "dep:sha2", "dep:aes-gcm", "dep:zeroize", "dep:unicode-normalization"]
+data_folders = []
+layout_store = []
+app_preferences = []
+history_location = []
+error_log = []
+bundle_files = []
+http = ["dep:reqwest", "dep:base64", "dep:sha2"]
+market_widgets = ["http", "yahoo_auth"]
+options_chain = ["http", "yahoo_auth"]
+seasonality_data = ["http"]
+previous_close = ["http"]
+sentiment = ["http"]
+yahoo_auth = ["http"]
+desk_services = ["http"]
+financial_data = ["http", "dep:flate2"]
+fmp_data = ["http", "fmp_financials", "dep:flate2"]
+fmp_financials = ["http", "dep:flate2"]
+sec_data = ["http", "sec_financials", "dep:flate2"]
+sec_financials = ["http", "dep:flate2"]
+dart_data = ["http", "fmp_financials", "dep:flate2"]
+financial_bundle = ["http", "dep:flate2"]
+research_snapshot = ["http", "dep:flate2"]
+stock_news = ["http", "dep:encoding_rs", "dep:flate2"]
+cftc_cot = ["http", "dep:flate2"]
+alpaca_history = ["http"]
+yahoo_daily = ["http"]
+crypto_backend = ["http"]
+coin_flow = ["http"]
+breadth_universe = ["http"]
+sctr_universe = ["http"]
+minute_gap = ["http"]
+history_prefetch = ["http"]
+range_download = ["http"]
+api_scheduler = ["http"]
+toss_flow = ["http"]

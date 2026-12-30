@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Penny Chart windows (w<id>): core events/window APIs used by rust-host/shim.js. App commands (penny_*) need no permission entry.",
+  "windows": ["*"],
+  "permissions": ["core:default"]
+}

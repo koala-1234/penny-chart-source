@@ -1,0 +1,20 @@
+{
+  "format": "penny-addon/1",
+  "manifest": {
+    "id": "trend-ribbon",
+    "name": "추세 띠 예제",
+    "version": "1.0.0",
+    "author": "Penny Chart",
+    "description": "이동평균 두 개와 교차 지점을 차트에 그리는 예제 지표입니다.",
+    "minApp": "4.2.0",
+    "permissions": []
+  },
+  "indicators": [
+    {
+      "id": "ribbon",
+      "name": "추세 띠 예제",
+      "lang": "js",
+      "code": "indicator(\"추세 띠 예제\", { overlay: true });\nconst fast = input(\"빠른선 기간\", 20, { min: 2, max: 200, step: 1, key: \"fast\" });\nconst slow = input(\"느린선 기간\", 60, { min: 5, max: 400, step: 1, key: \"slow\" });\nconst a = ta.ema(close, fast), b = ta.ema(close, slow);\nconst p1 = plot(a, \"빠른선\", \"#f0a020\", 2);\nconst p2 = plot(b, \"느린선\", \"#4f8cff\", 2);\nfill(p1, p2, \"#7f9fd0\", 0.15);\nconst up = ta.crossover(a, b), down = ta.crossunder(a, b);\nfor (let i = 0; i < close.length; i++) {\n  if (up[i]) marker(i, { shape: \"triangleup\", position: \"below\", color: \"#26a69a\", size: \"small\", text: \"상향\" });\n  if (down[i]) marker(i, { shape: \"triangledown\", position: \"above\", color: \"#ef5350\", size: \"small\", text: \"하향\" });\n}\n"
+    }
+  ]
+}

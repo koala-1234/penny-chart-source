@@ -1,0 +1,3 @@
+export function stripCompass(state,fallback='chart:p0'){
+ const copy=structuredClone(state),clean=n=>{if(!n)return null;if(n.tabs){n.tabs=n.tabs.filter(k=>k!=='campus');if(!n.tabs.length)return null;if(!n.tabs.includes(n.active))n.active=n.tabs[0];return n;}n.a=clean(n.a);n.b=clean(n.b);return !n.a?n.b:!n.b?n.a:n;};copy.tree=clean(copy.tree)||{id:'compass-migration',tabs:[fallback],active:fallback};copy.floating=(copy.floating||[]).filter(f=>f.key!=='campus');for(const side of Object.values(copy.sides||{})){side.group.tabs=(side.group.tabs||[]).filter(k=>k!=='campus');if(!side.group.tabs.includes(side.group.active))side.group.active=side.group.tabs[0];if(!side.group.tabs.length)side.visible=false;}return copy;
+}

@@ -1,0 +1,1202 @@
+{
+ "shortcuts": [
+  {
+   "id": "search",
+   "label": "종목 검색 (Q 고정)",
+   "keys": [
+    "Q"
+   ],
+   "allowReserved": [
+    "Q"
+   ]
+  },
+  {
+   "id": "newTab",
+   "label": "새 탭",
+   "keys": [
+    "Ctrl+T"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "closeTab",
+   "label": "현재 탭 닫기",
+   "keys": [
+    "Ctrl+W"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "nextSubTab",
+   "label": "다음 서브탭",
+   "keys": [
+    "Shift+]"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "previousSubTab",
+   "label": "이전 서브탭",
+   "keys": [
+    "Shift+["
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "nextTab",
+   "label": "다음 탭 (메인 창 헤드 큰 탭)",
+   "keys": [
+    "Ctrl+Tab"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "previousTab",
+   "label": "이전 탭 (메인 창 헤드 큰 탭)",
+   "keys": [
+    "Ctrl+Shift+Tab"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "save",
+   "label": "작업 저장",
+   "keys": [
+    "Ctrl+S"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "maximize",
+   "label": "선택 차트 확대·복원",
+   "keys": [
+    "Space",
+    "Shift+Enter"
+   ],
+   "allowReserved": [
+    "Space"
+   ]
+  },
+  {
+   "id": "resetView",
+   "label": "최근 봉으로 돌아오기",
+   "keys": [
+    "Shift+R",
+    "MouseMiddle"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "resetAllViews",
+   "label": "모든 차트 최근 봉으로 돌아오기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "fitView",
+   "label": "현재 구간 보기 좋게",
+   "keys": [
+    "Ctrl+Shift+R",
+    "Shift+MouseMiddle"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "fitAllViews",
+   "label": "모든 차트 현재 구간 보기 좋게",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "restore",
+   "label": "분할 화면 복원",
+   "keys": [
+    "Ctrl+Shift+Enter"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "rename",
+   "label": "탭 이름 변경",
+   "keys": [
+    "F2"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "fullscreen",
+   "label": "전체 화면",
+   "keys": [
+    "F11"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "detach",
+   "label": "탭을 별도 창으로 분리",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "options",
+   "label": "옵션 열기",
+   "keys": [
+    "Ctrl+,"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "history",
+   "label": "다운로드 관리",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "alerts",
+   "label": "가격 알림 목록",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "sidebar",
+   "label": "북마크 패널 열기·닫기",
+   "keys": [
+    "Shift+L"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_1m",
+   "label": "봉 주기 · 1m",
+   "keys": [
+    "Shift+1"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_3m",
+   "label": "봉 주기 · 3m",
+   "keys": [
+    "Shift+2"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_5m",
+   "label": "봉 주기 · 5m",
+   "keys": [
+    "Shift+3"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_15m",
+   "label": "봉 주기 · 15m",
+   "keys": [
+    "Shift+4"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_30m",
+   "label": "봉 주기 · 30m",
+   "keys": [
+    "Shift+5"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_1h",
+   "label": "봉 주기 · 1h",
+   "keys": [
+    "Shift+6"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_4h",
+   "label": "봉 주기 · 4h",
+   "keys": [
+    "Shift+7"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_1d",
+   "label": "봉 주기 · 1d",
+   "keys": [
+    "Shift+8"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_1W",
+   "label": "봉 주기 · 1W",
+   "keys": [
+    "Shift+9"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "interval_1mo",
+   "label": "봉 주기 · 1M(월)",
+   "keys": [
+    "Shift+0"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "intervalCustom",
+   "label": "봉 주기 · 사용자 지정",
+   "keys": [
+    "Shift+C"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "range_1d",
+   "label": "기간 이동 · 1D",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_5d",
+   "label": "기간 이동 · 5D",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_1mo",
+   "label": "기간 이동 · 1M",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_3mo",
+   "label": "기간 이동 · 3M",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_6mo",
+   "label": "기간 이동 · 6M",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_ytd",
+   "label": "기간 이동 · YTD",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_1y",
+   "label": "기간 이동 · 1Y",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_5y",
+   "label": "기간 이동 · 5Y",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "range_all",
+   "label": "기간 이동 · 전체",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_1x1",
+   "label": "분할 · 1x1",
+   "keys": [
+    "Ctrl+Shift+1"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_1x2",
+   "label": "분할 · 1x2",
+   "keys": [
+    "Ctrl+Shift+2"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_2x1",
+   "label": "분할 · 2x1",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_1x3",
+   "label": "분할 · 1x3",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_3x1",
+   "label": "분할 · 3x1",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_2x2",
+   "label": "분할 · 2x2",
+   "keys": [
+    "Ctrl+Shift+3"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_2x3",
+   "label": "분할 · 2x3",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_3x2",
+   "label": "분할 · 3x2",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "layout_3x3",
+   "label": "분할 · 3x3",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_candlestick",
+   "label": "차트 종류 · 캔들",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_hollow-candle",
+   "label": "차트 종류 · 속 빈 캔들",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_volume-candle",
+   "label": "차트 종류 · 볼륨 캔들",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_heikin-ashi",
+   "label": "차트 종류 · 하이킨아시",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_renko",
+   "label": "차트 종류 · 렌코",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_range-bars",
+   "label": "차트 종류 · 레인지 바",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_line-break",
+   "label": "차트 종류 · 라인 브레이크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_point-figure",
+   "label": "차트 종류 · P&F (포인트 앤 피겨)",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_kagi",
+   "label": "차트 종류 · 카기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_bar",
+   "label": "차트 종류 · 바(OHLC)",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_high-low",
+   "label": "차트 종류 · 고저 바",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_line",
+   "label": "차트 종류 · 선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_line-markers",
+   "label": "차트 종류 · 마커 선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_step",
+   "label": "차트 종류 · 계단선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_area",
+   "label": "차트 종류 · 영역",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_hlc-area",
+   "label": "차트 종류 · HLC 영역",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_baseline",
+   "label": "차트 종류 · 기준선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_column",
+   "label": "차트 종류 · 컬럼",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "chart_histogram",
+   "label": "차트 종류 · 히스토그램",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_cursor",
+   "label": "그리기 · 선택",
+   "keys": [
+    "Shift+Q"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_trend-line",
+   "label": "그리기 · 추세선",
+   "keys": [
+    "Shift+T"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_ray",
+   "label": "그리기 · 레이(반직선)",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_extended-line",
+   "label": "그리기 · 연장선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arrow",
+   "label": "그리기 · 화살표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_horizontal-line",
+   "label": "그리기 · 수평선",
+   "keys": [
+    "Shift+H"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_horizontal-ray",
+   "label": "그리기 · 수평 반직선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_vertical-line",
+   "label": "그리기 · 수직선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_cross-line",
+   "label": "그리기 · 십자선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_rectangle",
+   "label": "그리기 · 사각형",
+   "keys": [
+    "Shift+E"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_ellipse",
+   "label": "그리기 · 타원",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_parallel-channel",
+   "label": "그리기 · 평행 채널",
+   "keys": [
+    "Shift+P"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-retracement",
+   "label": "그리기 · 피보나치 되돌림",
+   "keys": [
+    "Shift+F"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-extension",
+   "label": "그리기 · 피보나치 확장",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_long-position",
+   "label": "그리기 · 롱 포지션",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_short-position",
+   "label": "그리기 · 숏 포지션",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_forecast",
+   "label": "그리기 · 예측",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_measure",
+   "label": "그리기 · 측정",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_price-range",
+   "label": "그리기 · 가격 범위",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_date-range",
+   "label": "그리기 · 기간 범위",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_circle",
+   "label": "그리기 · 원",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_triangle",
+   "label": "그리기 · 삼각형",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_polyline",
+   "label": "그리기 · 다중선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arc",
+   "label": "그리기 · 호",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_curve",
+   "label": "그리기 · 곡선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_rotated-rectangle",
+   "label": "그리기 · 회전 사각형",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_double-curve",
+   "label": "그리기 · 이중 곡선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arrow-up",
+   "label": "그리기 · 위 화살표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arrow-down",
+   "label": "그리기 · 아래 화살표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_highlighter",
+   "label": "그리기 · 형광펜",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_brush",
+   "label": "그리기 · 자유 그리기(브러시)",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-channel",
+   "label": "그리기 · 피보나치 채널",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-time-zone",
+   "label": "그리기 · 피보나치 시간대",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-fan",
+   "label": "그리기 · 피보나치 팬",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_gann-fan",
+   "label": "그리기 · 간 팬",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_gann-box",
+   "label": "그리기 · 간 박스",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_cyclic-lines",
+   "label": "그리기 · 주기선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_time-cycles",
+   "label": "그리기 · 시간 주기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_sine-line",
+   "label": "그리기 · 사인파",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_text",
+   "label": "그리기 · 텍스트",
+   "keys": [
+    "Shift+Y"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_path",
+   "label": "그리기 · 경로",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_price-label",
+   "label": "그리기 · 가격 라벨",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_callout",
+   "label": "그리기 · 콜아웃",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_flag-mark",
+   "label": "그리기 · 깃발 표시",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_note",
+   "label": "그리기 · 메모",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_balloon",
+   "label": "그리기 · 풍선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_comment",
+   "label": "그리기 · 코멘트",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_signpost",
+   "label": "그리기 · 표지판",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_price-note",
+   "label": "그리기 · 가격 메모",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_table",
+   "label": "그리기 · 표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arrow-left",
+   "label": "그리기 · 왼쪽 화살표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_arrow-right",
+   "label": "그리기 · 오른쪽 화살표",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_disjoint-channel",
+   "label": "그리기 · 비연결 채널",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_flat-top-bottom",
+   "label": "그리기 · 평평한 상단·하단",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_regression-channel",
+   "label": "그리기 · 회귀 채널",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_pitchfork",
+   "label": "그리기 · 피치포크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_schiff-pitchfork",
+   "label": "그리기 · 시프 피치포크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_modified-schiff-pitchfork",
+   "label": "그리기 · 수정 시프 피치포크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_inside-pitchfork",
+   "label": "그리기 · 인사이드 피치포크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_info-line",
+   "label": "그리기 · 정보선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_trend-angle",
+   "label": "그리기 · 추세 각도",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-extension-two-point",
+   "label": "그리기 · 피보나치 확장(2점)",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-speed-resistance-fan",
+   "label": "그리기 · 피보나치 속도 저항 팬",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_icon-stamp",
+   "label": "그리기 · 아이콘 스탬프",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_trend-fib-time",
+   "label": "그리기 · 추세 기반 피보나치 시간",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-circles",
+   "label": "그리기 · 피보나치 원",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-speed-resistance-arcs",
+   "label": "그리기 · 피보나치 속도 저항 호",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-wedge",
+   "label": "그리기 · 피보나치 쐐기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fib-spiral",
+   "label": "그리기 · 피보나치 나선",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_gann-square",
+   "label": "그리기 · 간 스퀘어",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_dedekind-tessellation",
+   "label": "그리기 · 데데킨트 테셀레이션",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_sonic",
+   "label": "그리기 · 소닉",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_supersonic",
+   "label": "그리기 · 슈퍼소닉",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_golden-sonic",
+   "label": "그리기 · 골든 소닉",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_golden-supersonic",
+   "label": "그리기 · 골든 슈퍼소닉",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_xabcd-pattern",
+   "label": "그리기 · XABCD 패턴",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_abcd-pattern",
+   "label": "그리기 · ABCD 패턴",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_elliott-impulse",
+   "label": "그리기 · 엘리엇 충격파",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_elliott-correction",
+   "label": "그리기 · 엘리엇 조정파",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_head-shoulders",
+   "label": "그리기 · 헤드 앤 숄더",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_gartley",
+   "label": "그리기 · 가틀리",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_bat",
+   "label": "그리기 · 배트",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_butterfly",
+   "label": "그리기 · 버터플라이",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_crab",
+   "label": "그리기 · 크랩",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_shark",
+   "label": "그리기 · 샤크",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_cypher",
+   "label": "그리기 · 사이퍼",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_anchored-vwap",
+   "label": "그리기 · 앵커드 VWAP",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "draw_fixed-range-volume-profile",
+   "label": "그리기 · 고정 범위 거래량 프로파일",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "undo",
+   "label": "되돌리기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "redo",
+   "label": "다시 실행",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "screenshot",
+   "label": "차트 이미지 저장",
+   "keys": [
+    "Shift+S"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "screenshotCopy",
+   "label": "차트 이미지 클립보드 복사",
+   "keys": [
+    "Ctrl+Shift+S"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "aiPanel",
+   "label": "AI 분석창 열기",
+   "keys": [
+    "Shift+A"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "setupBadge",
+   "label": "판정 표시 켜기·끄기",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "zoomIn",
+   "label": "차트 확대",
+   "keys": [
+    "Shift+="
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "zoomOut",
+   "label": "차트 축소",
+   "keys": [
+    "Shift+-"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "panLeft",
+   "label": "과거 방향 이동",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "panRight",
+   "label": "최근 방향 이동",
+   "keys": [],
+   "allowReserved": []
+  },
+  {
+   "id": "tab1",
+   "label": "탭 1 선택",
+   "keys": [
+    "Ctrl+1"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab2",
+   "label": "탭 2 선택",
+   "keys": [
+    "Ctrl+2"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab3",
+   "label": "탭 3 선택",
+   "keys": [
+    "Ctrl+3"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab4",
+   "label": "탭 4 선택",
+   "keys": [
+    "Ctrl+4"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab5",
+   "label": "탭 5 선택",
+   "keys": [
+    "Ctrl+5"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab6",
+   "label": "탭 6 선택",
+   "keys": [
+    "Ctrl+6"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab7",
+   "label": "탭 7 선택",
+   "keys": [
+    "Ctrl+7"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab8",
+   "label": "탭 8 선택",
+   "keys": [
+    "Ctrl+8"
+   ],
+   "allowReserved": []
+  },
+  {
+   "id": "tab9",
+   "label": "탭 9 선택",
+   "keys": [
+    "Ctrl+9"
+   ],
+   "allowReserved": []
+  }
+ ],
+ "reserved": [
+  "Ctrl+Z",
+  "Ctrl+Y",
+  "Ctrl+Shift+Z",
+  "Ctrl+C",
+  "Ctrl+V",
+  "Ctrl+X",
+  "Ctrl+A",
+  "Enter",
+  "Tab",
+  "Shift+Tab",
+  "Space",
+  "Escape",
+  "Backspace",
+  "Delete",
+  "ArrowUp",
+  "ArrowDown",
+  "ArrowLeft",
+  "ArrowRight",
+  "Q"
+ ],
+ "msgs": {
+  "chordType": "단축키 형식을 확인하세요.",
+  "chordEmpty": "키를 선택하세요.",
+  "chordKey": "지원하지 않는 키입니다.",
+  "chordMods": "Ctrl·Alt·Shift 조합을 사용하세요.",
+  "chordSystem": "Windows에서 사용하는 단축키입니다.",
+  "notObject": "단축키 설정을 확인하세요.",
+  "keysShape": "기능당 최대 두 개의 단축키를 지정하세요.",
+  "reservedSuffix": " 는 기본 동작 키(스페이스=차트 확대·복원, 엔터·Esc·Tab·방향키·복사·붙여넣기·되돌리기)라서 다른 기능에 지정할 수 없습니다.",
+  "dupMid": "는 이미 ",
+  "dupEnd": "에 지정되어 있습니다."
+ }
+}

@@ -1,0 +1,21 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Penny Chart",
+  "version": "4.2.0",
+  "identifier": "local.pennychart.rust.desktop",
+  "build": {
+    "frontendDist": "../renderer"
+  },
+  "app": {
+    "withGlobalTauri": true,
+    "windows": [],
+    "security": {
+      "csp": "default-src 'self' data: blob:; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://pbs.twimg.com https://abs.twimg.com https://*.cdninstagram.com https://*.fbcdn.net; connect-src 'self' data: blob: ipc: http://ipc.localhost pennysync: http://pennysync.localhost https://penny-signals.dorytossy.workers.dev https://api.gemini.com wss://api.upbit.com wss://data-stream.binance.vision; frame-src 'self' data: blob: penny-module: http://penny-module.localhost http://*.localhost http://127.0.0.1:8502; worker-src 'self' data: blob:; object-src 'none'; base-uri 'self'",
+      "dangerousDisableAssetCspModification": true
+    }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["../assets/app.ico"]
+  }
+}

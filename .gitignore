@@ -1,0 +1,14 @@
+node_modules/
+pack/
+target/
+src-tauri/gen/schemas/
+.env
+.env.*
+*.pem
+*.key
+*.pfx
+*.p12
+*.log
+*.db
+*.sqlite*
+user-data/

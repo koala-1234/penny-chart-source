@@ -1,0 +1,102 @@
+[package]
+name = "penny-chart-rust"
+version = "4.2.0"
+edition = "2021"
+description = "Penny Chart"
+publish = false
+
+[[bin]]
+name = "penny-chart-rust"
+path = "src/main.rs"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-ico", "image-png"] }
+tauri-plugin-single-instance = "2"
+tauri-plugin-dialog = "2"
+tauri-plugin-clipboard-manager = "2"
+tauri-plugin-opener = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order", "float_roundtrip"] }
+sha2 = "0.10"
+regex = "1"
+penny-core = { path = "../rust-core" }
+jiff = "0.2"
+tokio = { version = "1", features = ["process", "io-util", "sync", "time", "rt", "rt-multi-thread", "macros", "net"] }
+base64 = "0.22"
+png = "0.17"
+percent-encoding = "2"
+url = "2"
+num-bigint = "0.4"  # sec: srp
+aes-gcm = "0.10"  # sec: pair-code, owner-link
+rusty-leveldb = "4"  # profile_import: localStorage of the Electron edition
+hmac = "0.12"  # sec: owner-link
+scrypt = { version = "0.11", default-features = false }  # sec: security PIN
+subtle = "2"  # sec
+getrandom = "0.2"  # sec: crypto.randomBytes
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }  # sec: owner-link TLS
+tokio-rustls = { version = "0.26", default-features = false, features = ["ring", "tls12"] }  # sec: owner-link TLS
+flate2 = { version = "1", default-features = false, features = ["zlib-rs"] }  # ui: attach-unzip
+tokio-tungstenite = { version = "0.29", default-features = false, features = ["handshake"] }  # hubfree: crypto-socket (TLS via tokio-rustls above)
+futures-util = { version = "0.3", default-features = false, features = ["sink", "std"] }  # hubfree: crypto-socket stream/sink, free-engine join_all
+sha1 = "0.10"  # hubmd: compass-history stamps
+webpki-roots = "1"  # hubfree: crypto-socket TLS roots (already in the lock via reqwest)
+ring = "0.17"  # relay: Ed25519 sign/verify (already in the lock via rustls)
+rsa = { version = "0.9", features = ["sha2"] }  # sync: lan-sync self-signed certificate (RSA-2048 keygen + PKCS#1 v1.5 signature)
+aes = "0.8"  # sync: transfer streaming aes-256-gcm (CTR blocks; already in the lock via aes-gcm)
+ghash = "0.5"  # sync: transfer streaming aes-256-gcm (GHASH; already in the lock via aes-gcm)
+unicode-normalization = "0.1"  # agents2: trading-agents extractRating NFKC (already in the lock)
+
+[target.'cfg(windows)'.dependencies]
+windows = { version = "0.61", features = [
+  "Win32_Foundation",
+  "Win32_Security_Cryptography",
+  "Win32_System_SystemInformation",
+  "Win32_UI_Input_KeyboardAndMouse",
+  "Win32_UI_Shell",
+  "Win32_System_Threading",
+  "Win32_System_JobObjects",
+  "Win32_System_DataExchange",  # ui: clipboard-image
+  "Win32_System_Memory",  # ui: clipboard-image
+  "Win32_NetworkManagement_IpHelper",  # sync: os.networkInterfaces
+  "Win32_NetworkManagement_Ndis",  # sync: os.networkInterfaces
+  "Win32_Networking_WinSock",  # sync: os.networkInterfaces
+  "Foundation",  # bg: toast Activated handler
+  "UI_Notifications",  # bg: desktop notification (toast)
+  "Data_Xml_Dom",  # bg: toast XML
+  "Win32_System_WinRT",  # bg: RoInitialize for toasts
+  "Win32_System_Pipes",  # bg: stdio-guard pipe
+  "Win32_System_Console",  # bg: stdio-guard Get/SetStdHandle
+  "Win32_Storage_FileSystem",  # bg: stdio-guard ReadFile/WriteFile/GetFileType
+  "Win32_System_IO",  # bg: stdio-guard ReadFile/WriteFile
+  "Win32_Globalization",  # import_ui: system language
+  "Win32_System_LibraryLoader",  # import_ui: TaskDialogIndirect
+  "Win32_UI_Controls",  # import_ui: task dialogs
+  "Win32_UI_WindowsAndMessaging",  # import_ui
+  "Win32_System_Com",  # host::shortcut
+  "Win32_System_Com_StructuredStorage",  # host::shortcut
+  "Win32_System_Variant",  # host::shortcut
+  "Win32_System_Registry",  # host::shortcut
+  "Win32_Storage_EnhancedStorage",  # host::shortcut: PKEY_AppUserModel_ID
+  "Win32_UI_Shell_PropertiesSystem",  # host::shortcut
+] }
+tauri = { version = "2", features = ["tray-icon"] }  # bg: tray (same crate as [dependencies], features merge)
+webview2-com = "0.39"  # ext: chart-capture CapturePreview
+windows62 = { package = "windows", version = "0.62", features = ["Win32_System_Com", "Win32_UI_Shell"] }  # ext: IStream for CapturePreview (webview2-com's windows)
+
+[features]
+# 4.0.16 (code review): the dev remote control (`--dev-control`, JS eval + CDP), the verify/test hooks (`--verify*`,
+# `--smoke*`, `--probe*`, `__test:*` channels) and the webview devtools exist only in builds made with this feature
+# (or debug builds). tools/tauri-verify.cjs needs it:  cargo build --release --features dev-control
+# Installers (`cargo tauri build --config tauri.nonode.conf.json`, public and --private) are built without it.
+default = []
+dev-control = ["tauri/devtools"]
+
+[profile.release]
+codegen-units = 1
+lto = true
+opt-level = "s"
+strip = true
+panic = "abort"
