@@ -217,7 +217,7 @@ async function openStore(){const saved=store||await api('accountBase').catch(()=
 async function login(id,password){
  if(!/^[A-Za-z]{4,20}$/.test(id))throw Error('invalid_id');const n=[...password].length;if(n<8||n>128)throw Error('bad_credentials');
  const s=await api('accountLogin',{id,proof:await proofOf(id,password)});acct=s;await openStore();
- nextTry=0;changed();await sync();return s;
+ nextTry=0;changed();void sync();return s; // signed in is signed in: the first round goes on behind it
 }
 async function logout(){acct=await api('accountLogout');conflicts=[];if(store)await bridge.accountSaveBase(store);say('off');} // the store stays: see watchCharts
 async function settle(picks){for(const {kind,key,pick} of picks){const c=conflicts.find(x=>x.kind===kind&&x.key===key);if(c)store.base[kind]=M.settle(store.base[kind],c,pick);}conflicts=[];await sync();}

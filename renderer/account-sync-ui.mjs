@@ -17,6 +17,18 @@ const style=document.createElement('style');style.textContent=`
 .acct-ask__two label{display:flex;gap:8px;align-items:start;border:1px solid #353535;border-radius:8px;padding:8px;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere;cursor:pointer}
 .acct-ask__two label:has(input:checked){border-color:#4f8cff}
 .acct-ask__foot{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap}
+#workspaceHeader #accountTop{flex:none;max-width:130px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;padding:5px 13px;border:1px solid transparent!important;border-radius:6px;background:#1c66e0;color:#fff;font-size:12px;font-weight:700;-webkit-app-region:no-drag}
+#workspaceHeader #accountTop:hover{background:#2f76ea}
+#workspaceHeader #accountTop.in{border-color:var(--line-hi,#555)!important;background:transparent;color:inherit}
+#workspaceHeader #accountTop.warn::before{content:"";display:inline-block;width:7px;height:7px;margin-right:6px;border-radius:50%;background:#d6283c}
+.acct-login{width:min(340px,92vw);box-sizing:border-box;padding:20px;border:1px solid var(--line-hi,#353535);border-radius:12px;background:var(--ink-3,#1b1b1b);color:var(--tx,#dedede);word-break:keep-all}
+.acct-login::backdrop{background:#0009}
+.acct-login h3{margin:0 0 6px;font-size:17px}.acct-login p{margin:0;color:var(--tx-mut,#adadad);font-size:12.5px;line-height:1.6}
+.acct-login form{display:grid;gap:12px;margin:16px 0 10px}.acct-login label{display:grid;gap:5px;font-size:12.5px}
+.acct-login input{box-sizing:border-box;width:100%;height:36px;padding:0 10px;font-size:14px}
+.acct-login button{height:36px;padding:0 14px;border-radius:8px;font-size:13px;font-weight:600;cursor:pointer}
+.acct-login button[type=submit]{border:0;background:#1c66e0;color:#fff}.acct-login button:disabled{opacity:.6}
+.acct-login [role=status]{min-height:20px;margin-top:4px;color:var(--tx,#dedede)}
 `;document.head.append(style);
 const kindName=k=>l10n('acct.kind.'+k);
 const errorText=code=>{const known=['network','bad_credentials','invalid_id','rate_limited','blocked','not_signed_in','too_large','secure_storage'];return l10n('acct.err.'+(known.includes(code)?code:'server'));};
@@ -80,6 +92,22 @@ function build(panel){
  }
  document.addEventListener('account-sync',paint);paint();
 }
+// the button at the right end of the title bar: signs in, and afterwards shows the ID and opens Options > Sync
+function loginBox(){
+ if(document.querySelector('.acct-login'))return;
+ const id=el('input',{type:'text',id:'acctBoxId',autocomplete:'username',spellcheck:false,maxLength:20,required:true,value:S.status().acct.id||''}),pw=el('input',{type:'password',id:'acctBoxPw',autocomplete:'current-password',maxLength:128,required:true}),go=el('button',{type:'submit',textContent:l10n('acct.login')}),msg=el('p');msg.setAttribute('role','status');
+ const form=el('form',{},el('label',{},l10n('acct.id'),id),el('label',{},l10n('acct.pw'),pw),go,msg),box=el('dialog',{className:'acct-login'},el('h3',{textContent:l10n('acct.login')}),el('p',{textContent:l10n('acct.boxHint')}),form,el('div',{className:'acct-ask__foot'},el('button',{type:'button',textContent:l10n('acct.join'),onclick:()=>window.tossDesk.openLink(JOIN)}),el('button',{type:'button',textContent:l10n('acct.close'),onclick:()=>box.close()})));
+ box.dataset.modal='';box.setAttribute('aria-label',l10n('acct.login')); // data-modal: a pop-up over the page, not a window of its own (float-windows.mjs)
+ form.onsubmit=async e=>{e.preventDefault();e.stopPropagation();go.disabled=true;msg.textContent=l10n('acct.logging');try{const s=await S.login(id.value.trim(),pw.value);if(s.termsNeeded)msg.textContent=l10n('acct.terms');else box.close();}catch(x){msg.textContent=errorText(x.message);}finally{pw.value='';go.disabled=false;}};
+ box.addEventListener('keydown',e=>e.stopPropagation());box.addEventListener('close',()=>box.remove());document.body.append(box);box.showModal();(id.value?pw:id).focus();
+}
+S.openLogin=loginBox;
+let waits=0;const mountTop=()=>{
+ const head=document.querySelector('#workspaceHeader'),cog=head?.querySelector('#openOptionsTop');if(!cog){if(waits++<150)setTimeout(mountTop,200);return;}if(head.querySelector('#accountTop'))return;
+ const b=el('button',{type:'button',id:'accountTop'});b.dataset.region='account-button';b.onclick=()=>{if(S.status().acct.signedIn)window.pennyMobileSync?.open();else loginBox();};
+ const paint=()=>{const {acct}=S.status(),[cls,t]=line();b.className=acct.signedIn?'in'+(cls==='warn'?' warn':''):'';b.textContent=acct.signedIn?acct.id:l10n('acct.login');b.title=acct.signedIn?acct.id+' · '+t:l10n('acct.off');};
+ document.addEventListener('account-sync',paint);cog.after(b);paint();
+};mountTop();
 let tries=0;const mount=()=>{const panel=document.querySelector('#options-sync');if(panel?.dataset.ready){if(!panel.querySelector('#acctSync'))build(panel);return;}if(tries++<150)setTimeout(mount,200);};mount();
 // the pill in the title bar shows the account while no phone is linked (lan-sync.mjs asks)
 S.pill=()=>{const s=S.status();if(!s.acct.signedIn)return null;const [cls,t]=line();return {cls,pill:s.at?S.when(s.at):s.acct.id,text:s.acct.id+' · '+t};};

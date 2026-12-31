@@ -10,7 +10,7 @@ export function initScreenSimplify(head){
  let state,menu=null;
  try{state=normalizeSimplify(JSON.parse(localStorage.getItem(KEY)),{hidden:localStorage.getItem('desktop.editTools.hidden')==='true',items:DEFAULT_ITEMS});}catch{state=normalizeSimplify(null);}
  if(window.desktopWindow?.screenSimplify)state=normalizeSimplify(window.desktopWindow.screenSimplify,state);
- const button=document.createElement('button');button.id='dockTabsToggle';button.type='button';button.className='simplify-toggle';button.textContent=l10n("ui.65575a7c846c");button.title=l10n("ui.41785d25300f");button.setAttribute('aria-label',button.title);button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');head.append(button);
+ const button=document.createElement('button');button.id='dockTabsToggle';button.type='button';button.className='simplify-toggle';button.textContent=l10n("ui.65575a7c846c");button.title=l10n("ui.41785d25300f");button.setAttribute('aria-label',button.title);button.setAttribute('aria-haspopup','dialog');button.setAttribute('aria-expanded','false');const first=head.querySelector('#openLayouts');if(first)first.before(button);else head.append(button);
  // 4.0.12 (user): 양옆 보조탭. CSS hides every node without a chart cell; here the chart nodes that stood beside one share the
  // freed space in their old proportions. The dock re-renders its DOM, so this runs again on every change while active.
  const CELL='.oac-grid__cell';let fillObs=null,fillQueued=false;

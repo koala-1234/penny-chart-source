@@ -5941,6 +5941,8 @@ export default {
   "acct.login": "Sign in",
   "acct.join": "Sign up on the web",
   "acct.logging": "Signing in…",
+  "acct.boxHint": "Only needed to continue on another PC or phone. Use the same ID as the web chart.",
+  "acct.close": "Close",
   "acct.logout": "Sign out",
   "acct.loggedOut": "Signed out. Everything on this PC stays.",
   "acct.terms": "The terms have changed. Sign in to the web chart to review them.",

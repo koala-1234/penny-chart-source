@@ -5941,6 +5941,8 @@ export default {
   "acct.login": "로그인",
   "acct.join": "웹에서 회원가입",
   "acct.logging": "로그인하는 중…",
+  "acct.boxHint": "다른 PC와 휴대폰에서 이어 쓸 때만 필요합니다. 웹 차트와 같은 아이디를 씁니다.",
+  "acct.close": "닫기",
   "acct.logout": "로그아웃",
   "acct.loggedOut": "로그아웃했습니다. 이 PC의 내용은 그대로 있습니다.",
   "acct.terms": "바뀐 이용약관이 있습니다. 웹 차트에 로그인해 확인해 주세요.",
