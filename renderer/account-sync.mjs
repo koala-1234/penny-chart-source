@@ -78,9 +78,11 @@ function act(kind,w,op,k,v,have){
   w.alerts.add(alert);
  }catch(e){console.warn('account sync: chart',kind,op,e?.message);}
 }
-// every 2 s and right before a sync: what the user drew or removed goes to `want`, what another PC changed goes to the chart
+// every 2 s and right before a sync: what the user drew or removed goes to `want`, what another PC changed goes to the chart.
+// Signed out it only takes notes: `want` also holds symbols this PC never opened, so it is kept, and a drawing counts as deleted
+// only when a chart here showed it and then lost it. Nothing is put on or taken off the charts until the next sign-in.
 function watchCharts(){
- if(!acct.signedIn||!store?.want||!window.grid)return;
+ if(!store?.want||!window.grid)return;
  const live=cells(),off=offList();
  for(const kind of CHARTS){
   if(off.has(kind))continue;
@@ -93,8 +95,9 @@ function watchCharts(){
    const others=k=>live.some(o=>o!==c&&instOf(o.widget)===inst&&Object.hasOwn(haveOf(kind,o.widget,inst,want).out,k))||saved.some(x=>x.inst===inst&&Object.hasOwn(x.map,k));
    const prefix=inst+'|',gone=(store.gone[kind]||[]).filter(k=>k.startsWith(prefix)).map(k=>k.slice(prefix.length));
    const r=M.reconcile(kind,want,gone,s[kind]||null,have.out,others);
-   for(const op of ['drop','set','add'])for(const k of r[op])act(kind,w,op,k,r.want[k],have);
-   s[kind]=M.look(kind,haveOf(kind,w,inst,r.want).out,r.want);s[kind+'Now']=M.canon(haveOf(kind,w,inst,r.want).out);
+   if(acct.signedIn)for(const op of ['drop','set','add'])for(const k of r[op])act(kind,w,op,k,r.want[k],have);
+   s[kind]=M.look(kind,haveOf(kind,w,inst,r.want).out,r.want);if(!acct.signedIn)for(const k of r.set)s[kind][k][1]=''; // still to be put on the chart
+   s[kind+'Now']=M.canon(haveOf(kind,w,inst,r.want).out);
    if(!M.sameMap(kind,want,r.want)||r.gone.length!==gone.length){
     for(const k of Object.keys(want))delete store.want[kind][prefix+k];for(const [k,v] of Object.entries(r.want))store.want[kind][prefix+k]=v;
     store.gone[kind]=[...(store.gone[kind]||[]).filter(k=>!k.startsWith(prefix)),...r.gone.map(k=>prefix+k)].slice(-2000);dirty=true;
@@ -210,14 +213,13 @@ export async function proofOf(id,password){
  const bits=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:enc.encode('penny-web-v1:'+id.toLowerCase()),iterations:600000},key,256);
  return btoa(String.fromCharCode(...new Uint8Array(bits))).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');
 }
-async function openStore(){const saved=await api('accountBase').catch(()=>null);store=saved?.v===1&&saved.uid===acct.uid?saved:blank(acct.uid);for(const k of ['rev','base','far','echo','gone','own'])store[k]||={};if(store.want)for(const k of CHARTS)store.want[k]||={};}
+async function openStore(){const saved=store||await api('accountBase').catch(()=>null);store=saved?.v===1&&saved.uid===acct.uid?saved:blank(acct.uid);for(const k of ['rev','base','far','echo','gone','own'])store[k]||={};if(store.want)for(const k of CHARTS)store.want[k]||={};}
 async function login(id,password){
  if(!/^[A-Za-z]{4,20}$/.test(id))throw Error('invalid_id');const n=[...password].length;if(n<8||n>128)throw Error('bad_credentials');
  const s=await api('accountLogin',{id,proof:await proofOf(id,password)});acct=s;await openStore();
- // signed out for a while: the charts are read again and joined with what both sides last agreed on
- store.want=null;nextTry=0;changed();await sync();return s;
+ nextTry=0;changed();await sync();return s;
 }
-async function logout(){acct=await api('accountLogout');conflicts=[];if(store)await bridge.accountSaveBase(store);store=null;say('off');}
+async function logout(){acct=await api('accountLogout');conflicts=[];if(store)await bridge.accountSaveBase(store);say('off');} // the store stays: see watchCharts
 async function settle(picks){for(const {kind,key,pick} of picks){const c=conflicts.find(x=>x.kind===kind&&x.key===key);if(c)store.base[kind]=M.settle(store.base[kind],c,pick);}conflicts=[];await sync();}
 // another PC's chart template or screen, on request only
 const devices=name=>Object.values(othersOf(name,store?.base[name]||{})).sort((a,b)=>b.at-a.at);
@@ -232,6 +234,7 @@ window.pennyAccountSync={status:()=>({acct,state,conflicts,big:store?.big||[],at
 await window.ready;
 if(!window.desktopWindow?.panelOnly&&!window.desktopWindow?.detached){
  acct=await api('accountStatus').catch(()=>acct);if(acct.signedIn){await openStore();setTimeout(()=>void sync(),6000);}
+ else{const saved=await api('accountBase').catch(()=>null);if(saved?.v===1&&saved.want){acct={...acct,uid:saved.uid};await openStore();}}
  setInterval(watchCharts,2000);setInterval(()=>void check(),15000);
  addEventListener('focus',()=>{if(acct.signedIn&&Date.now()-lastPull>60000&&Date.now()>nextTry)void sync();});
  addEventListener('pagehide',()=>{if(store)void bridge.accountSaveBase(store);});
