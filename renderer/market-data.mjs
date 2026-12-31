@@ -4,7 +4,7 @@ import {marketBars} from './market-regime.mjs';
 const INDEX_SYMBOLS=['SPY','QQQ','IWM'];
 // 코스피·코스닥 팩은 KOSPI·KOSDAQ 지수로 판정하고 서울 날짜를 쓴다 (VIX 없음)
 export const KR_PACKS=['kospi','kosdaq'];
-// 코스피·코스닥 증시나침반은 막아 둠 (1000종목 넘는 일봉 읽기·받기가 무거움). 다시 열려면 true.
+// 코스피·코스닥 나침반은 막아 둠 (1000종목 넘는 일봉 읽기·받기가 무거움). 다시 열려면 true.
 export const KR_COMPASS=false;
 export const compassPacksShown=packs=>KR_COMPASS?packs:(packs||[]).filter(p=>!isKrUniverse(p));
 export const isKrUniverse=u=>KR_PACKS.includes(u?.id)||u?.market==='KR';

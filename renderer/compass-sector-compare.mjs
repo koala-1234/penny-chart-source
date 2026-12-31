@@ -1,4 +1,4 @@
-// 3.3.23 (user): 증시나침반 "섹터 비교" tab. One line per GICS sector: cumulative % change from the start of the period,
+// 3.3.23 (user): 나침반 "섹터 비교" tab. One line per GICS sector: cumulative % change from the start of the period,
 // each day's sector move = index-weight-weighted mean of its stocks' daily moves (the same S&P 500 weights the heatmap uses).
 // Line thickness = the sector's share of the index (big sectors thick, small thin); a tag at the right end names the sector.
 // Everything comes from the daily bars the compass already read (compass:market); nothing is downloaded.

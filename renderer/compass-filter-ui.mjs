@@ -1,5 +1,5 @@
 // 3.3.7 (user): Market Compass filter panel. Sector switches, and inside each sector a switch per stock; extra stocks.
-// The same panel is mounted in the compass window (거르기 dialog) and in the main options (증시나침반 tab).
+// The same panel is mounted in the compass window (거르기 dialog) and in the main options (나침반 tab).
 // Changes apply when saved: saved verdicts are dropped and the compass computes again (when it opens, or now if open).
 import {t as l10n,language} from './i18n.mjs';
 import {readCompassFilter,saveCompassFilter,normalizeFilter,filterKeyOf,filterStateOf,MAX_ROTATION,sectorOf,sectorName,filterSummary,onCompassFilterChange,SECTOR_CODES,FILTER_PACKS,MAX_ADDED} from './compass-filter.mjs';

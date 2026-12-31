@@ -66,7 +66,7 @@ const S=EN?{
 };
 function sign(v,d){if(!Number.isFinite(v))return '-';return (v>0?'+':'')+v.toFixed(d);}
 const STYLE=`
-#breadthTab{padding:4px 4px 14px;color:var(--text,#d4d4d8);font-size:12px;line-height:1.5}
+#breadthTab{margin:14px 0 0;padding:4px 4px 14px;color:var(--text,#d4d4d8);font-size:12px;line-height:1.5}
 #breadthTab .bs-head{display:flex;align-items:center;gap:6px;margin:0 0 4px}
 #breadthTab .bs-head h3{margin:0;font-size:13px;font-weight:600;flex:1}
 #breadthTab .bs-head select,#breadthTab .bs-head button{font:inherit;font-size:11px;background:var(--panel,#141416);color:inherit;border:1px solid var(--line,#2a2a2e);border-radius:6px;padding:2px 6px}
@@ -128,7 +128,9 @@ const LINK_ID={zbt:'breadthZbt',mco:'breadthMco',ho:'breadthHo',titanic:'breadth
 const fmtTime=ms=>ms?new Date(ms).toLocaleString(EN?'en-US':'ko-KR',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit'}):'-';
 const twoWay=id=>id==='mco'||id==='nhnl';
 
-export function createBreadthPanel(parking){
+// alerts:false = a second copy (the Compass page): it shows the signals, the side tab in the main window sends the alerts
+export function createBreadthPanel(parking,{alerts:sends=true}={}){
+ const agent=()=>window.agentBridge||(window.parent!==window&&window.parent.agentBridge)||null;
  const style=document.createElement('style');style.textContent=STYLE;document.head.append(style);
  const section=el('section','dock-tool-view');section.id='breadthTab';section.hidden=true;section.setAttribute('aria-label',S.title);parking.append(section);
  const head=el('div','bs-head'),title=el('h3','',S.title),pick=el('select'),again=el('button','',S.refresh);
@@ -193,25 +195,18 @@ export function createBreadthPanel(parking){
  }
  async function load(){
   if(busy)return;busy=true;error='';paint();
-  try{const r=await window.tossDesk?.breadth?.({universe:pick.value});if(!r?.ok)throw Error(r?.error?.message||'no bridge');raw=r.data||null;result=computeBreadthSignals(r.data?.days||[]);loadedAt=Date.now();notify();}
+  try{const r=await window.tossDesk?.breadth?.({universe:pick.value});if(!r?.ok)throw Error(r?.error?.message||'no bridge');raw=r.data||null;result=computeBreadthSignals(r.data?.days||[]);loadedAt=Date.now();if(sends)notify();}
   catch(e){error=String(e?.message||e).slice(0,160);}
   finally{busy=false;paint();}
  }
  pick.onchange=()=>{write(UNIVERSE_KEY,pick.value);result=null;raw=null;void load();};
  again.onclick=()=>void load();
  // the alerts work with the tab closed too: a first check shortly after start, then every 30 minutes (the main process caches the counts per day)
- setTimeout(()=>void load(),FIRST_CHECK);
+ if(sends)setTimeout(()=>void load(),FIRST_CHECK);
  // the tab in view: read now (the counts are cached per day in the main process, so this is quick after the first count)
  try{new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting)&&!result&&!busy)void load();}).observe(section);}catch{}
- setInterval(()=>{if(Date.now()-loadedAt>=CHECK_EVERY-1000)void load();},CHECK_EVERY);
+ setInterval(()=>{if((sends||section.getClientRects().length)&&Date.now()-loadedAt>=CHECK_EVERY-1000)void load();},CHECK_EVERY);
  section._dockRefresh=()=>{if(!result||Date.now()-loadedAt>CHECK_EVERY)void load();else paint();};
  paint();
  return new Map([['breadth',section]]);
-}
-// existing users get the tab once (like the other built-in tabs); anyone can remove it again in the tab manager
-export function breadthTabPatch(state){
- const FLAG='desk.breadthTab.v1';try{if(localStorage.getItem(FLAG))return null;localStorage.setItem(FLAG,'1');}catch{return null;}
- if(!state||(state.panels||[]).includes('breadth'))return null;
- const order=[...(state.panelOrder||[])].filter(k=>k!=='breadth'),after=order.includes('alerts')?'alerts':order.includes('insight')?'insight':'macro',at=order.indexOf(after);order.splice(at<0?order.length:at+1,0,'breadth');
- return {panels:[...(state.panels||[]),'breadth'],panelOrder:order,...(Array.isArray(state.panelAddable)?{panelAddable:[...new Set([...state.panelAddable,'breadth'])]}:{})};
 }

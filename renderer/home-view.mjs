@@ -8,6 +8,7 @@ import {closedBars,barDate} from './daily-close.mjs';
 import {miniCandles,setupCandles} from './mini-candles.mjs';
 import {WATCH_COLORS,WATCH_NAMES} from './watch-table.mjs';
 import {loadFeed,cleanFeed,changeOf,liveGroups,allSignals,newsShapes,newsItems,isReady,modelName,SETUPS,SHORTS} from './signal-feed.mjs';
+import {createCompassTab} from './compass-tab.mjs';
 export const START_KEY='penny.ui.startScreen.v1',LAST_KEY='penny.ui.lastScreen.v1';
 const CACHE_KEY='penny.signals.cache.v1',SEEN_KEY='penny.signals.seen.v1',ALERT_KEY='penny.signals.alert.v1',VIEW_KEY='penny.home.view.v1',SIDE_KEY='penny.home.side.v1';
 const STARTS=['home','chart','last'],STOCK=new Set(['free','kis','kiwoom','ls','kb','meritz','daishin']);
@@ -39,26 +40,33 @@ export function initHome({getMode}){
  let ready=false,loading=false,loadedAt=0,failed=false,failure='',data=null,markets=[],marketsAt=0,fresh=new Set(),setupCode='',setupMarket='',short=false; // short: the falling side is on screen
  const chosen=new Map(); // the setup a card shows when its stock has more than one
  try{data=cleanFeed(JSON.parse(read(CACHE_KEY,'null')));}catch{data=null;}
- const place=()=>{root.style.top=Math.max(0,head.getBoundingClientRect().bottom)+'px';};new ResizeObserver(place).observe(head);addEventListener('resize',place);
+ let compassTab=null;const place=(view=root)=>{view.style.top=Math.max(0,head.getBoundingClientRect().bottom)+'px';};const placeAll=()=>{place();compassTab?.place();};new ResizeObserver(placeAll).observe(head);addEventListener('resize',placeAll);
  const behind=()=>[document.querySelector('#commandRow'),document.querySelector('#workspace')].filter(Boolean);
  function markSeen(){if(!data)return;dot.hidden=true;let old=[];try{old=JSON.parse(read(SEEN_KEY,'[]'));}catch{/* starts again */}write(SEEN_KEY,JSON.stringify([...new Set([...(Array.isArray(old)?old:[]),...allSignals(data).map(s=>s.id)])].slice(-600)));}
- function show(){place();root.hidden=false;document.body.classList.add('home-open');for(const e of behind())e.inert=true;tab.setAttribute('aria-pressed','true');write(LAST_KEY,'home');paint();markSeen();root.focus({preventScroll:true});if(ready)void refresh();}
- function hide(){if(root.hidden)return;closeMarks();root.hidden=true;fresh.clear();document.body.classList.remove('home-open');for(const e of behind())e.inert=false;tab.setAttribute('aria-pressed','false');write(LAST_KEY,'chart');}
+ function show(){compassTab?.hide();place();root.hidden=false;document.body.classList.add('home-open');for(const e of behind())e.inert=true;tab.setAttribute('aria-pressed','true');write(LAST_KEY,'home');paint();markSeen();root.focus({preventScroll:true});if(ready)void refresh();}
+ function hide(){compassTab?.hide();if(root.hidden)return;closeMarks();root.hidden=true;fresh.clear();document.body.classList.remove('home-open');for(const e of behind())e.inert=false;tab.setAttribute('aria-pressed','false');write(LAST_KEY,'chart');}
  // the user's own bookmarks (window.desk, the list the chart star uses): a star on every stock card. Right-click picks the colour group
  const colorsOf=symbol=>(window.desk?.getWatch?.().items||[]).filter(i=>i.symbol===symbol).map(i=>i.color),groupLabel=c=>window.desk?.getWatch?.().names?.[c]||WATCH_NAMES[c]||c;
- function paintStar(b){const on=colorsOf(b.dataset.star),open=window.desk?.currentGroup?.()||'all',name=b.stockName;b.textContent=on.length?'★':'☆';b.classList.toggle('on',on.length>0);b.setAttribute('aria-pressed',String(on.length>0));b.setAttribute('aria-label',l10n('home.mark',{name}));b.title=(on.length?l10n('home.markOn',{groups:on.map(groupLabel).join(', ')}):l10n('home.markAdd',{group:groupLabel(open==='all'?'none':open)}))+'\n'+l10n('home.markMenu');}
+ function paintStar(b){const on=colorsOf(b.dataset.star),name=b.stockName;b.textContent=on.length?'★':'☆';b.classList.toggle('on',on.length>0);b.style.color=on.length&&WATCH_COLORS[on[0]]||'';b.setAttribute('aria-pressed',String(on.length>0));b.setAttribute('aria-label',l10n('home.mark',{name}));b.title=(on.length?l10n('home.markOn',{groups:on.map(groupLabel).join(', ')}):l10n('home.markAdd'));}
  async function setMark(symbol,on,color){failure='';try{if(on)await window.desk.addWatch(symbol,{interactive:false,...(color?{color}:{})});else await window.desk.removeWatch(symbol,color);}catch{/* checked below */}const now=colorsOf(symbol);if((color?now.includes(color):now.length>0)!==on){failure=l10n('home.markFailed');paint();}}
- let markMenu=null;const closeMarks=()=>{markMenu?.remove();markMenu=null;};
+ let markMenu=null,markScroll=0;const closeMarks=()=>{markMenu?.remove();markMenu=null;};
  function openMarks(b){
-  closeMarks();if(!window.desk)return;const symbol=b.dataset.star,menu=el('div','home-marks'),on=colorsOf(symbol);markMenu=menu;menu.setAttribute('role','group');menu.setAttribute('aria-label',l10n('home.mark',{name:b.stockName}));menu.append(el('b','',l10n('home.markTitle',{name:b.stockName})));
+  closeMarks();if(!window.desk)return;const symbol=b.dataset.star,menu=el('div','home-marks'),on=colorsOf(symbol);markMenu=menu;menu.setAttribute('role','group');menu.setAttribute('aria-label',l10n('home.mark',{name:b.stockName}));menu.append(el('b','',l10n('home.markTitle',{name:b.stockName})),el('small','',l10n('home.markMenu')));
   for(const c of window.desk.activeGroups().filter(c=>on.includes(c)||c!=='crypto'&&c!=='macro')){const row=button('',undefined,async()=>{row.disabled=true;await setMark(symbol,!colorsOf(symbol).includes(c),c);row.disabled=false;row.setAttribute('aria-pressed',String(colorsOf(symbol).includes(c)));if(row.isConnected)row.focus({preventScroll:true});}),dot=el('i');dot.style.background=WATCH_COLORS[c];row.append(dot,el('span','',groupLabel(c)));row.setAttribute('aria-pressed',String(on.includes(c)));menu.append(row);}
-  menu.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();closeMarks();b.focus({preventScroll:true});}};root.append(menu);
+  menu.onkeydown=e=>{if(e.key==='Escape'){e.stopPropagation();closeMarks();(b.isConnected?b:root.querySelector(`.home-star[data-star="${CSS.escape(symbol)}"]`))?.focus({preventScroll:true});}};
+  markScroll=root.scrollTop;document.body.append(menu); // outside the page: new signals repaint it while the menu is open
   const at=b.getBoundingClientRect(),size=menu.getBoundingClientRect();menu.style.left=Math.max(8,Math.min(at.right-size.width,innerWidth-size.width-8))+'px';menu.style.top=Math.max(root.getBoundingClientRect().top+4,at.bottom+4+size.height>innerHeight?at.top-size.height-4:at.bottom+4)+'px';menu.querySelector('button')?.focus({preventScroll:true});
  }
- function markStar(symbol,name){const b=button('home-star',undefined,()=>{const on=colorsOf(symbol);if(on.length>1)openMarks(b);else void setMark(symbol,!on.length);});b.dataset.star=symbol;b.stockName=name;b.oncontextmenu=e=>{e.preventDefault();openMarks(b);};paintStar(b);return b;}
+ function markStar(symbol,name){const b=button('home-star',undefined,()=>openMarks(b));b.dataset.star=symbol;b.stockName=name;b.oncontextmenu=e=>{e.preventDefault();openMarks(b);};paintStar(b);return b;}
  document.addEventListener('watch:list',()=>{if(!root.hidden)for(const b of root.querySelectorAll('.home-star'))paintStar(b);});
- document.addEventListener('pointerdown',e=>{if(markMenu&&!markMenu.contains(e.target))closeMarks();},true);root.addEventListener('scroll',closeMarks);
- async function open(symbol){
+ document.addEventListener('pointerdown',e=>{if(markMenu&&!markMenu.contains(e.target))closeMarks();},true);root.addEventListener('scroll',()=>{if(markMenu&&Math.abs(root.scrollTop-markScroll)>4)closeMarks();});
+ // every card asks first, so a stray click does not leave the home page
+ function open(symbol){
+  closeMarks();document.querySelector('.home-ask')?.remove();const name=lookupSymbol(symbol)?.name||symbol,d=el('dialog','home-ask'),row=el('div','home-ask-row'),go=button('home-ask-go',l10n('home.askGo'),()=>{d.close();void openChart(symbol);}),no=button('',l10n('ui.19b2d19bc141'),()=>d.close());
+  d.dataset.modal='';d.setAttribute('aria-label',l10n('home.ask',{name})); // data-modal: a pop-up over the page, not a window of its own (float-windows.mjs)
+  d.append(el('b','',l10n('home.ask',{name})),el('p','',l10n('home.askNote')));row.append(no,go);d.append(row);d.onclose=()=>d.remove();d.onclick=e=>{if(e.target===d)d.close();};document.body.append(d);d.showModal();go.focus();
+ }
+ async function openChart(symbol){
   failure='';const found=lookupSymbol(symbol);
   try{await window.openChartSymbol({symbol,...(found?.market?{market:found.market}:{})});hide();const w=window.grid?.active?.()?.widget;if(w&&w.interval()!=='1d')w.setInterval('1d');}
   catch(e){failure=e.message;paint();}
@@ -173,30 +181,33 @@ export function initHome({getMode}){
  function paint(){
   if(root.hidden)return;short=!!data?.shorts&&!!data.setups&&read(SIDE_KEY,'long')==='short';near.disconnect();queue.length=0;const focused=root.contains(document.activeElement)&&document.activeElement!==root,scroll=root.scrollTop,page=el('div','home-page');
   const header=el('header','home-head'),title=el('div');title.append(el('h1','',l10n('home.title')),el('p','home-muted',l10n('home.rule')));
+  const models=data?.news?.by?.models||[],who=[models.length&&l10n('home.whoAi',{model:models.map(modelName).join(', ')}),data?.setups&&l10n('home.whoRule')].filter(Boolean);if(who.length)title.append(el('p','home-who',who.join(' · ')));
   const when=data?.updatedAt?l10n('home.updated',{time:new Date(data.updatedAt).toLocaleString(uiLocale(),{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})}):'',actions=el('div','home-actions'),status=el('span','home-status',loading&&!data?l10n('home.loading'):when);status.setAttribute('role','status');
   const again=button('home-scan',l10n('home.refresh'),()=>void refresh(true));again.disabled=loading;
   const alerts=el('label','home-alerts'),box=el('input');box.type='checkbox';box.checked=read(ALERT_KEY,'on')==='on';box.onchange=()=>write(ALERT_KEY,box.checked?'on':'off');alerts.append(box,l10n('home.alerts'));
-  actions.append(status,alerts,again,button('home-charts',l10n('home.toCharts'),hide));header.append(title,actions);const notice=el('p','home-notice');notice.setAttribute('role','note');notice.append(el('b','',l10n('home.noticeTitle')),' ',l10n('home.notice'),el('span','home-times',l10n('home.times')));page.append(header,notice);
+  actions.append(status,alerts,again,button('home-charts',l10n('home.toCharts'),hide));header.append(title,actions);const notice=el('p','home-notice');notice.setAttribute('role','note');notice.append(el('b','',l10n('home.noticeTitle')),' ',l10n('home.notice'),el('span','home-times',l10n('home.times')));page.append(header);
   if(markets.length){const line=el('div','home-markets');for(const m of markets){const b=button('home-market',undefined,()=>void open(m.symbol));b.append(el('span','',m.name),el('b','',price(m.close,'')),el('i',tone(m.change),signed(m.change)));line.append(b);}
    const day=k=>markets.find(m=>isKr(m.symbol)===k)?.date,basis=[[day(true),'home.kr'],[day(false),'home.us']].filter(x=>x[0]).map(([d,k])=>l10n(k)+' '+d).join(' · ');line.append(el('span','home-basis',l10n('home.basis',{dates:basis})));page.append(line);}
   if(failure)page.append(el('p','home-error',failure));
   if(failed)page.append(el('p','home-error',l10n(data?'home.offlineCached':'home.offline')));
   const saved=read(VIEW_KEY,'news'),view=data?.news&&['news','both'].includes(saved)?saved:'setups';if((data?.news||data?.shorts)&&data.setups)page.append(viewSwitch(view));if(data?.news&&!data.setups)page.append(newsSection());
-  if(data?.setups){page.append(view==='news'?newsSection():view==='both'?bothSection():setupSection(),el('p','home-muted home-foot',l10n('home.disclaimer')));root.replaceChildren(page);root.scrollTop=scroll;if(focused)root.focus({preventScroll:true});return;}
+  if(data?.setups){page.append(view==='news'?newsSection():view==='both'?bothSection():setupSection(),notice,el('p','home-muted home-foot',l10n('home.disclaimer')));root.replaceChildren(page);root.scrollTop=scroll;if(focused)root.focus({preventScroll:true});return;}
   const lives=liveGroups(data);if(lives.length){const sec=el('section','home-main');sec.append(el('h2','',l10n('home.liveTitle')),el('p','home-muted',l10n('home.liveRule')));
    for(const x of lives){const list=el('div','home-cards');sec.append(el('h3','',l10n('home.liveDay',{market:l10n(x.market==='KR'?'home.kr':'home.us'),time:new Date(x.at).toLocaleString(uiLocale(),{month:'long',day:'numeric',hour:'2-digit',minute:'2-digit'})})),list);for(const s of [...x.signals].sort((a,b)=>(a.status==='faded')-(b.status==='faded')))list.append(card(s));}page.append(sec);}
   const main=el('section','home-main');main.append(el('h2','',l10n('home.signals')));
   if(data){let day='',list;if(!data.signals.length)main.append(el('p','home-muted',l10n('home.empty')));
    for(const s of data.signals){if(s.date!==day){day=s.date;main.append(el('h3','',l10n('home.day',{date:day})));list=el('div','home-cards');main.append(list);}list.append(card(s));}
   }else if(!failed)main.append(el('p','home-muted',l10n('home.loading')));
-  page.append(main,el('p','home-muted home-foot',l10n('home.disclaimer')));root.replaceChildren(page);root.scrollTop=scroll;if(focused)root.focus({preventScroll:true});
+  page.append(main,notice,el('p','home-muted home-foot',l10n('home.disclaimer')));root.replaceChildren(page);root.scrollTop=scroll;if(focused)root.focus({preventScroll:true});
  }
  // the chart tabs lead back to the charts, also the one that is already active
  tabs.addEventListener('click',e=>{if(e.target.closest('.workspace-tab-open'))hide();},true);
  tab.setAttribute('aria-pressed','false');
+ compassTab=createCompassTab({slot,place,behind,leave:hide,onState:v=>write(LAST_KEY,v)});window.compassTab=compassTab;
+ window.openCompassTab=async o=>{compassTab.show(o?.page);return {ok:true,data:{tab:true}};}; // detached windows have no tab: they keep the separate window
  window.homeView={show,hide,refresh,get open(){return !root.hidden;},get loading(){return loading;},get data(){return data;},start(){ready=true;pump();void refresh();if(!root.hidden)void loadMarkets();setInterval(()=>void refresh(),POLL_MS);}};
  // the welcome tour points at the real chart screen, so a first run starts there
- if(opensHome()&&read('penny.ui.setup.v1','')==='1')show();
+ if(read('penny.ui.setup.v1','')==='1'){if(opensHome())show();else if(startScreen()==='last'&&read(LAST_KEY,'')==='compass')compassTab.show();}
  return window.homeView;
 }
 export function startScreenOption(){

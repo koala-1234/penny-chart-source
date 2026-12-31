@@ -17,7 +17,7 @@ and an attribution to its original authors will be added to this file.
 
 Penny Chart
 Copyright 2026 dorytossy (dorytossy@proton.me)
-Source-available under the PolyForm Noncommercial License 1.0.0 (LICENSE); parts under other licenses are listed in LICENSING.md.
+Licensed under the GNU Affero General Public License v3.0 only (LICENSE); parts under other licenses are listed in LICENSING.md.
 This application incorporates OpenAlgo Charts (above), used under the Apache License, Version 2.0.
 Changes to the OpenAlgo Charts files are marked in the changed files.
 

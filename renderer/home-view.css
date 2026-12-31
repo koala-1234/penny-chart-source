@@ -136,12 +136,20 @@ html[data-style=light] .home-view .is-short{--setup:#b4480a}
 .home-view .home-star:hover{background:var(--ink-4)}
 .home-view .home-star:is(.on,:hover){color:#f5c542}
 html[data-style=light] .home-view .home-star:is(.on,:hover){color:#80600b}
-.home-marks{position:fixed;z-index:1;min-width:180px;max-height:70vh;overflow:auto;box-sizing:border-box;padding:6px;border:1px solid var(--line-hi);border-radius:8px;background:var(--ink-3);box-shadow:0 10px 28px #0006;font-size:12px}
-.home-marks>b{display:block;padding:4px 8px 6px}
-.home-view .home-marks button{display:flex;align-items:center;gap:8px;width:100%;height:auto;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:left}
-.home-view .home-marks button:hover{background:var(--ink-4)}
+.home-marks{position:fixed;z-index:7001;color:var(--tx);min-width:180px;max-height:70vh;overflow:auto;box-sizing:border-box;padding:6px;border:1px solid var(--line-hi);border-radius:8px;background:var(--ink-3);box-shadow:0 10px 28px #0006;font-size:12px}
+.home-marks>b{display:block;padding:4px 8px 0}.home-marks>small{display:block;padding:2px 8px 6px;color:var(--tx-mut);font-size:11px}
+.home-ask{width:min(360px,calc(100vw - 32px));box-sizing:border-box;padding:22px;border:1px solid var(--line-hi);border-radius:12px;background:var(--ink-3);color:var(--tx);word-break:keep-all}
+.home-ask::backdrop{background:rgba(0,0,0,.55)}
+.home-ask b{font-size:16px;line-height:1.45}.home-ask p{margin:8px 0 0;font-size:12px;line-height:1.6;color:var(--tx-mut)}
+.home-ask-row{display:flex;justify-content:flex-end;gap:8px;margin-top:20px}.home-ask button{height:34px;padding:0 16px;border:1px solid var(--line-hi);border-radius:8px;background:none;color:var(--tx);font-size:13px;font-weight:600;cursor:pointer}
+.home-ask .home-ask-go{border-color:transparent;background:var(--tx);color:var(--ink-3)}
+.home-marks button{color:inherit;font:inherit;cursor:pointer;display:flex;align-items:center;gap:8px;width:100%;height:auto;padding:6px 8px;border:0;border-radius:6px;background:none;text-align:left}
+.home-marks button:hover{background:var(--ink-4)}
 .home-marks i{flex:none;width:10px;height:10px;border-radius:50%}
 .home-marks button[aria-pressed=true]::after{content:"\2713";margin-left:auto;font-weight:700}
+.home-view .home-who{margin-top:4px;font-weight:600;color:var(--tx)}
 .home-view .home-main .home-by{margin-top:6px;color:var(--tx)}
-.home-view .home-notice{margin-top:16px;padding:10px 14px;border:1px solid var(--setup);border-radius:8px;font-size:12px;line-height:1.65;word-break:keep-all;color:var(--tx)}
+.home-view .home-notice{margin-top:28px;padding:10px 14px;border:1px solid var(--setup);border-radius:8px;font-size:12px;line-height:1.65;word-break:keep-all;color:var(--tx)}
 .home-notice b{color:var(--setup)}.home-view .home-times{display:block;margin-top:4px}
+.compass-view{overflow:hidden}.compass-view iframe{display:block;width:100%;height:100%;border:0;background:var(--ink-1)}
+html.compass-capturing,html.compass-capturing body{height:auto!important;overflow:visible!important}html.compass-capturing body>:not(#compassView){visibility:hidden}html.compass-capturing #compassView{position:absolute;top:0!important;bottom:auto;overflow:visible}

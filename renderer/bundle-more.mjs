@@ -11,7 +11,7 @@ export const MORE_TEXT=language==='en'
  ?{label:'Everything else',detail:'Verdict, AI sites, bookmarks, drawings, camera/recording, compass, screener, backtest window, widgets, my Pine files…',
    report:(n,f,p,i)=>`Everything else: ${n} screen ${n===1?'setting':'settings'}, ${f} setting ${f===1?'file':'files'}, ${p} Pine ${p===1?'file':'files'}, ${i} ${i===1?'picture':'pictures'}. Restart to apply.`,
    skipped:n=>` (${n} skipped because ${n===1?'it looked':'they looked'} like ${n===1?'a key or password':'keys or passwords'})`}
- :{label:'그 밖의 모든 설정',detail:'판정·AI 사이트·북마크·그리기·카메라/녹화·증시나침반·스크리너·백테스트 큰창·위젯·내 Pine 지표 등',
+ :{label:'그 밖의 모든 설정',detail:'판정·AI 사이트·북마크·그리기·카메라/녹화·나침반·스크리너·백테스트 큰창·위젯·내 Pine 지표 등',
    report:(n,f,p,i)=>`그 밖의 설정: 화면 설정 ${n}개, 설정 파일 ${f}개, 내 Pine 지표 ${p}개, 그림 ${i}개를 받았습니다. 다시 시작하면 적용됩니다.`,
    skipped:n=>` (키·비밀번호로 보이는 ${n}개는 뺐습니다)`};
 // carried by another section (bundle-ui.mjs / settings-extras.mjs)

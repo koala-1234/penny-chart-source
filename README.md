@@ -2,7 +2,7 @@
 
 주식·코인 차트 프로그램의 윈도우용 소스입니다. Tauri 2(Rust)와 JavaScript로 만들었습니다.
 
-> **소스 공개 · 비상업적 이용 무료 · 판매 및 유료 서비스 이용 금지.** 범위별 라이선스는 [LICENSING.md](LICENSING.md)에 있습니다.
+> **오픈소스 · AGPL-3.0.** 범위별 라이선스는 [LICENSING.md](LICENSING.md)에 있습니다.
 > 이 코드를 그대로 묶은 설치 파일은 [Releases](https://github.com/koala-1234/penny-chart-source/releases)에 있습니다.
 
 ## 빌드 (Windows 10/11)
@@ -42,9 +42,8 @@ cargo tauri build --config ../pack/tauri.pack.json
 
 ## 라이선스
 
-- 앱 코드: [PolyForm Noncommercial 1.0.0](LICENSE). 비상업 목적이면 무료로 쓰고, 고치고, 나눌 수 있습니다. 개인이 본인 계좌를 매매하는 데 쓰는 것도 허용합니다.
+- 앱 코드: [AGPL-3.0](LICENSE). 누구나 쓰고, 고치고, 나눌 수 있습니다. 고친 앱을 나눠 주거나 웹 서비스로 운영하면 고친 소스도 AGPL-3.0으로 공개해야 합니다.
 - `renderer/pine/libraries.mjs`에 담긴 Pine 라이브러리 원본 2개: MPL 2.0
 - 차트 엔진(`renderer/vendor`, OpenAlgo Charts)과 TradingAgents에서 온 부분: Apache 2.0
-- 앱 코드는 판매하거나 유료 서비스에 넣을 수 없습니다.
 
 그 밖의 타사 코드와 라이선스는 `NOTICE`와 `renderer/pine/THIRD-PARTY.md`에 있습니다.

@@ -3,6 +3,7 @@ name = "penny-chart-rust"
 version = "4.2.0"
 edition = "2021"
 description = "Penny Chart"
+license = "AGPL-3.0-only"
 publish = false
 
 [[bin]]

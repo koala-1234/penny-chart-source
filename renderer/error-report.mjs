@@ -5,7 +5,7 @@ const TEXT={
  ko:{title:'오류 기록',hint:'앱에서 생긴 오류를 자동으로 모아 둡니다. 문제가 생기면 \'보고서 복사\'를 눌러 개발자에게 붙여 넣어 보내 주세요. API 키와 Windows 사용자 이름은 빼고 복사되며, 어디로도 저절로 보내지 않습니다.',
   copy:'보고서 복사',show:'기록 파일 위치',clear:'기록 지우기',confirmClear:'오류 기록을 모두 지울까요?',none:'기록된 오류가 없습니다.',count:n=>`최근 오류 ${n}건`,copied:n=>`보고서를 복사했습니다 (${n.toLocaleString()}자). 메신저나 메일에 Ctrl+V로 붙여 넣으세요.`,cleared:'기록을 지웠습니다.',times:n=>`${n}번`,more:n=>`이전 기록 ${n}건은 보고서에 들어 있습니다.`,
   source:{main:'앱 본체',window:'화면',GPU:'그래픽',Utility:'보조 작업'},detail:'자세히',
-  gpu:'그래픽 호환 모드',gpuHint:'스크리너·증시나침반·옵션 새 창이 까맣게 나오면 켜세요. 하드웨어 가속을 끄고 앱을 다시 시작합니다.',gpuOnNow:'지금 호환 모드로 실행 중',gpuNext:'다음 실행부터 호환 모드',gpuAuto:'{day} 자동으로 켜짐({reason})',gpuSlow:'GPU를 쓰지 않아 차트 움직임이 덜 부드럽습니다',gpuRetried:'{day}에 자동으로 켜졌던 호환 모드를 끄고 GPU로 다시 실행 중'},
+  gpu:'그래픽 호환 모드',gpuHint:'스크리너·나침반·옵션 새 창이 까맣게 나오면 켜세요. 하드웨어 가속을 끄고 앱을 다시 시작합니다.',gpuOnNow:'지금 호환 모드로 실행 중',gpuNext:'다음 실행부터 호환 모드',gpuAuto:'{day} 자동으로 켜짐({reason})',gpuSlow:'GPU를 쓰지 않아 차트 움직임이 덜 부드럽습니다',gpuRetried:'{day}에 자동으로 켜졌던 호환 모드를 끄고 GPU로 다시 실행 중'},
  en:{title:'Error log',hint:'Errors in the app are collected here. If something goes wrong, press \'Copy report\' and paste it to the developer. API keys and the Windows user name are left out, and nothing is sent anywhere on its own.',
   copy:'Copy report',show:'Show log file',clear:'Clear log',confirmClear:'Clear the whole error log?',none:'No errors recorded.',count:n=>`${n} recent ${n===1?'error':'errors'}`,copied:n=>`Report copied (${n.toLocaleString()} characters). Paste it with Ctrl+V.`,cleared:'Log cleared.',times:n=>n===1?'1 time':`${n} times`,more:n=>n===1?'1 older entry is in the report.':`${n} older entries are in the report.`,
   source:{main:'App',window:'Window',GPU:'Graphics',Utility:'Helper'},detail:'Details',

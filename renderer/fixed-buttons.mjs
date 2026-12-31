@@ -6,7 +6,7 @@ import {initChartReplay} from "./chart-replay.mjs";
 import {initChartEvents} from "./chart-events.mjs";
 // 3.3.2: 리플레이 (replay the selected chart from a bar you click)
 const REPLAY_ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v4h4"/><path d="M10 9l5 3-5 3z"/></svg>';
-// Fixed toolbar buttons (not editable shelf icons): AI (floating AI). 스크리너·증시나침반are shelf icons since 3.0.19.
+// Fixed toolbar buttons (not editable shelf icons): AI (floating AI). 스크리너·나침반are shelf icons since 3.0.19.
 // plus the score badge switch right before the panel on/off button, so a closed badge can always be turned back on.
 const TREND_ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17l5-5 4 3 7-8M15 7h4v4"/></svg>';
 const AI_ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2zM19 15l.8 2.2L22 18l-2.2.8L19 21l-.8-2.2L16 18l2.2-.8z"/></svg>',BADGE_ICON='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8M12 10v4M10 12h4"/></svg>';

@@ -71,8 +71,8 @@ export function initAppMenu(){
   const panelOnly=!!window.desktopWindow?.panelOnly;
   if(next==='home'){
    item(l10n('backtestLab.190'),()=>window.backtestLabEntry?.fromActiveChart(),{id:'backtestLab',ico:'backtest',hint:l10n('backtestLab.menuHint')});
-   item(l10n("ui.b3875d6d8ec7"),()=>window.tossDesk.openCompass(),{id:'campus',ico:'compass',hint:l10n("menus.f25a4a86b605")});
-    item(l10n('compass.dash.heatmap'),()=>window.tossDesk.openCompass({page:'heatmap'}),{id:'heatmap',ico:'heatmap'});
+   item(l10n("ui.b3875d6d8ec7"),()=>(window.openCompassTab||window.tossDesk.openCompass)(),{id:'campus',ico:'compass',hint:l10n("menus.f25a4a86b605")});
+    item(l10n('compass.dash.heatmap'),()=>(window.openCompassTab||window.tossDesk.openCompass)({page:'heatmap'}),{id:'heatmap',ico:'heatmap'});
    item(l10n("ui.f9a9fbdeb314"),()=>window.tossDesk.openScreener(),{id:'screener',ico:'screener',hint:l10n("menus.d07932bb45e1")});
    item(l10n("ui.5db3e5f5433f"),'panels',{id:'panels',sub:true,ico:'panels',hint:l10n("menus.21fb57b96c0b")});
    if(!panelOnly)item(l10n("ui.582ac503a807"),'layout',{id:'layout',sub:true,ico:'layout',hint:l10n("menus.16162c017a4d")});

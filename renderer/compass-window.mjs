@@ -1,4 +1,9 @@
 import {createCompassDashboard} from './compass-dashboard.mjs';
+import {embedded} from './embed-bridge.mjs';
+import {createBreadthPanel} from './breadth-panel.mjs';
+// inside the main window's tab the page is a frame: it has to be as tall as its content while a picture is taken
+const hostTab=embedded?window.parent.compassTab:null;
+const grow=async()=>{if(!hostTab)return;for(let i=0;i<2;i++){hostTab.capture(Math.max(document.documentElement.scrollHeight,document.body.scrollHeight)+40);await nextFrame();}};
 import {createBreadthPage} from './compass-breadth.mjs';
 import {createSectorComparePage} from './compass-sector-compare.mjs';
 import {sentimentReference,selectedCompassDate} from './compass-freshness.mjs';
@@ -28,7 +33,7 @@ const CAMERA='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h4l2-2h4l
 let toastTimer=0;
 function toast(message){let el=document.querySelector('.compass-toast');if(!el){el=document.createElement('div');el.className='compass-toast';el.setAttribute('role','status');document.body.append(el);}el.textContent=message;el.hidden=false;clearTimeout(toastTimer);toastTimer=setTimeout(()=>{el.hidden=true;},5000);}
 const nextFrame=()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));
-// 4.0.14 (user): every picture says what it shows and when — a line on top (증시나침반 · 탭 · 팩/유니버스 · 묶음 · 필터)
+// 4.0.14 (user): every picture says what it shows and when — a line on top (나침반 · 탭 · 팩/유니버스 · 묶음 · 필터)
 // and one at the bottom (기준일, 캡처 시각 with the time zone, Penny Chart), like TradingView's heatmap shots.
 function stampTime(d=new Date()){const p=n=>String(Math.abs(n)).padStart(2,'0'),o=-d.getTimezoneOffset();return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes())+':'+p(d.getSeconds())+' GMT'+(o<0?'-':'+')+p(Math.trunc(o/60))+':'+p(o%60);}
 function stampText(page){
@@ -51,11 +56,11 @@ async function withCaptureRect(work){
  const root=document.documentElement;root.classList.add('capturing');let stamps=null;
  try{window.scrollTo(0,0);document.querySelector('.compass-pages')?.scrollTo(0,0);await nextFrame();
   const warning=document.querySelector('.market-freshness'),first=warning&&!warning.hidden?warning:document.querySelector('.market-overview');
-  stamps=addStamps('market',first,document.querySelector('.rotation-stage'));await nextFrame();
+  stamps=addStamps('market',first,document.querySelector('.rotation-stage'));await nextFrame();await grow();
   const a=stamps.head.getBoundingClientRect(),b=stamps.foot.getBoundingClientRect(),pad=14;
   const rect={x:0,y:Math.max(0,a.top-pad),width:root.clientWidth,height:Math.ceil(b.bottom-a.top+pad*2),};
   return await work({...rect,});
- }finally{stamps?.remove();root.classList.remove('capturing');}
+ }finally{stamps?.remove();root.classList.remove('capturing');hostTab?.capture(0);}
 }
 async function captureImage(mode){
  try{
@@ -69,7 +74,7 @@ async function captureImage(mode){
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 async function pageRect(id){
  const root=document.documentElement;window.scrollTo(0,0);document.querySelector('.compass-pages')?.scrollTo(0,0);await nextFrame();
- const el=document.getElementById(id),r=el.getBoundingClientRect(),pad=12,top=Math.max(0,r.top);
+ await grow();const el=document.getElementById(id),r=el.getBoundingClientRect(),pad=12,top=Math.max(0,r.top);
  return {x:0,y:top,width:root.clientWidth,height:Math.ceil(Math.max(r.height,el.scrollHeight)+pad)};
 }
 async function captureAll(){
@@ -86,7 +91,7 @@ async function captureAll(){
     const rect=p==='market'?null:await pageRect({market:'compassMarketPage',heatmap:'compassHeatmapPage',breadth:'compassBreadthPage',sectors:'compassSectorsPage'}[p]);
     const out=p==='market'?await withCaptureRect(r=>call('captureChart',{kind:'save',rect:r,beyond:true,name,dir:'desktop',folder})):await call('captureChart',{kind:'save',rect,beyond:true,name,dir:'desktop',folder});
     file=out.file;saved++;}
-   finally{stamps?.remove();document.querySelectorAll('.has-stamp').forEach(e=>e.classList.remove('has-stamp'));root.classList.remove('capturing');}
+   finally{stamps?.remove();document.querySelectorAll('.has-stamp').forEach(e=>e.classList.remove('has-stamp'));root.classList.remove('capturing');hostTab?.capture(0);}
   }
   toast(l10n('compass.allDone',{n:saved,folder:file.replace(/[\\/][^\\/]*$/,'')}));
  }catch(e){toast(l10n("ui.daee48dd5fa7")+e.message+(saved?' ('+saved+'/'+shots.length+')':''));}
@@ -110,7 +115,7 @@ async function sendToAi(button){
    +l10n("ui.88c7597a05a2")+l10n("ui.76d06aa394a4")+l10n("ui.8ec7f1b4046f")+'\n'
    +l10n("ui.4405209b5775")+'\n\n'+summary;
   let image=null;try{image=(await withCaptureRect(rect=>call('captureData',{rect,beyond:true}))).base64;}catch{}
-  await call('compassSendAi',{text,image,name:'market-compass.png'});
+  await call('compassSendAi',{text,image,name:'market-compass.png'});if(hostTab)window.parent.homeView?.hide();
   toast(l10n("ui.ecbe7bc67fa7")+(image?'':l10n("ui.69c52cd468a7")));
  }catch(e){toast(l10n("ui.61d48269762c")+e.message);}
  finally{button.disabled=false;button.textContent=label;}
@@ -139,13 +144,14 @@ const heatmapPage=document.querySelector('#compassHeatmapPage');heatmapPage.clas
 const PAGE_KEY='desktop.compass.page.v1',pageIds={market:'compassMarketPage',heatmap:'compassHeatmapPage',breadth:'compassBreadthPage',sectors:'compassSectorsPage'};
 // 3.3.23 (user): 마켓 브레드스 tab, computed from the same compass:market data
 window.compassBreadthPage=createBreadthPage(document.querySelector('#compassBreadthPage'));
+{const b=createBreadthPanel(document.querySelector('#compassBreadthPage'),{alerts:false}).get('breadth');b.hidden=false;b.className='brd-signals';} // 4.2.0 (user): the breadth signals of the side tab
 window.compassSectorPage=createSectorComparePage(document.querySelector('#compassSectorsPage'));
 window.setCompassPage=page=>{if(page==='summary')page='market';if(!Object.hasOwn(pageIds,page))return;for(const [key,id]of Object.entries(pageIds))document.getElementById(id).hidden=key!==page;for(const tab of document.querySelectorAll('[data-page]')){const active=tab.dataset.page===page;tab.setAttribute('aria-selected',String(active));tab.tabIndex=active?0:-1;}document.body.dataset.compassPage=page;try{localStorage.setItem(PAGE_KEY,page);}catch{}};
 const tabs=[...document.querySelectorAll('[data-page]')];tabs.forEach((tab,i)=>{tab.onclick=()=>window.setCompassPage(tab.dataset.page);tab.onkeydown=e=>{const next=e.key==='ArrowRight'?(i+1)%tabs.length:e.key==='ArrowLeft'?(i+tabs.length-1)%tabs.length:e.key==='Home'?0:e.key==='End'?tabs.length-1:null;if(next!==null){e.preventDefault();tabs[next].click();tabs[next].focus();}};});
 let savedPage;try{savedPage=localStorage.getItem(PAGE_KEY);}catch{}
 const requestedPage=window.__compassPage||new URLSearchParams(location.search).get('page');window.setCompassPage(Object.hasOwn(pageIds,requestedPage)?requestedPage:Object.hasOwn(pageIds,savedPage)?savedPage:'market');
 let dashboardTimer,latestDashboard;document.addEventListener('compass:market',e=>{latestDashboard=e.detail;if(!dashboardTimer)dashboardTimer=setTimeout(()=>{dashboardTimer=null;dashboard.update(latestDashboard,{publish:true});},180);});
-window.ready=(async()=>{const context=await call('compassContext');window.desktopWindow=await call('getWindowContext');const provider=context.provider||'free';window.compass=initSectorRotation({host:document.querySelector('#rotationView'),standalone:true,provider});document.querySelector('#campusTab .campus-heading h2').textContent=l10n("ui.9781d28e0db1");window.marketState=initMarketState(document.querySelector('#marketView'),{provider,packs:withSectorPacks(compassPacksShown(context.packs),language)});document.querySelector('#rotationView').addEventListener('compass:date',e=>{window.lastCompassDate=e.detail.date;window.marketState.setDate(selectedCompassDate(e.detail),{historical:e.detail.historical});});arrangeCompass();addActionButtons();{/* 3.3.9 (user): the pack list and buttons sit in the window header, so the heatmap page shows them too */const header=document.querySelector('.compass-app-header'),actions=document.querySelector('.market-actions');if(header&&actions)header.append(actions);}observeTones(document.querySelector('#marketView'));document.querySelector('.market-update').addEventListener('click',()=>{void window.compass.refresh(true);window.compassSentiment?.reload();});window.compass.activate();window.marketState.activate();document.querySelector('.compass-window-version').textContent=context.version||'';})();
+window.ready=(async()=>{const context=await call('compassContext');window.desktopWindow=await call('getWindowContext');const provider=context.provider||'free';window.compass=initSectorRotation({host:document.querySelector('#rotationView'),standalone:true,provider});document.querySelector('#campusTab .campus-heading h2').textContent=l10n("ui.9781d28e0db1");window.marketState=initMarketState(document.querySelector('#marketView'),{provider,packs:withSectorPacks(compassPacksShown(context.packs),language)});document.querySelector('#rotationView').addEventListener('compass:date',e=>{window.lastCompassDate=e.detail.date;window.marketState.setDate(selectedCompassDate(e.detail),{historical:e.detail.historical});});arrangeCompass();addActionButtons();{/* 3.3.9 (user): the pack list and buttons sit in the window header, so the heatmap page shows them too */const header=document.querySelector('.compass-app-header'),actions=document.querySelector('.market-actions');if(header&&actions)header.append(actions);if(embedded&&actions){const b=document.createElement('button');b.type='button';b.className='compass-popout';b.textContent=l10n('compass.popout');b.title=l10n('compass.popoutHint');b.onclick=()=>void window.tossDesk.openCompass({page:document.body.dataset.compassPage});actions.append(b);}}observeTones(document.querySelector('#marketView'));document.querySelector('.market-update').addEventListener('click',()=>{void window.compass.refresh(true);window.compassSentiment?.reload();});window.compass.activate();window.marketState.activate();document.querySelector('.compass-window-version').textContent=context.version||'';})();
 // 3.2.101: the loading screen stays until the window is set up and the market page has drawn something (at most 12 s),
 // so the first thing people see is not a half-built page.
 // 3.2.101 (user): the verdict needs every stock of the pack, so the cover stays until the local daily read reaches N/N

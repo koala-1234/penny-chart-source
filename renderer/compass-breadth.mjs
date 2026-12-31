@@ -1,4 +1,4 @@
-// 3.3.23 (user): 증시나침반 "마켓 브레드스" tab, after the StageAnalysis.net breadth tools.
+// 3.3.23 (user): 나침반 "마켓 브레드스" tab, after the StageAnalysis.net breadth tools.
 // Everything is computed from the daily bars the compass already read for the chosen pack (compass:market event):
 //  - sub-industry bell curve: % of each GICS sub-industry's stocks above the 150-day (30-week) SMA, stacked in 5% columns
 //  - sector breadth: the same % per GICS sector, strongest first (bars + table)
