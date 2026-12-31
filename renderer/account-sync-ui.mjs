@@ -38,8 +38,12 @@ function sideText(c,v){
  if(c.kind==='layout-pc')return l10n('acct.layoutTabs',{p0:v.tabs?.length||1});if(c.kind==='scripts')return l10n('acct.codeLines',{p0:String(v.code||'').split('\n').length});
  return v===true?l10n('acct.on'):v===false?l10n('acct.offValue'):(v.name||v.tool||JSON.stringify(v).slice(0,160));
 }
+// a new collision opens the chooser by itself, once: after "later" it waits behind the button until something else collides
+const asked=new Set(),mark=c=>JSON.stringify([c.kind,c.key,c.mine??null,c.theirs??null]);
+function popup(){const s=S.status();if(s.state.mode==='busy'||!s.conflicts.some(c=>!asked.has(mark(c)))||document.hidden||!document.hasFocus()||document.querySelector('dialog[open]:not(#optionsDialog)')||document.activeElement?.closest?.('input,textarea,[contenteditable]')||window.grid?.active?.()?.widget?.draw?.activeTool?.())return;ask();}
+setInterval(popup,2000);
 function ask(){
- const list=S.status().conflicts;if(!list.length||document.querySelector('.acct-ask'))return;
+ const list=S.status().conflicts;if(!list.length||document.querySelector('.acct-ask'))return;for(const c of list)asked.add(mark(c));
  const box=el('dialog',{className:'acct-ask'}),rows=el('div',{className:'acct-ask__list'}),picks=[];
  list.forEach((c,i)=>{const pick={kind:c.kind,key:c.key,pick:null};picks.push(pick);
   const side=(name,v,title)=>{const r=el('input',{type:'radio',name:'acct-pick-'+i,value:name});r.onchange=()=>{pick.pick=name;save.disabled=picks.some(p=>!p.pick);};return el('label',{},r,el('span',{},el('b',{textContent:title}),'\n',sideText(c,v)));};
