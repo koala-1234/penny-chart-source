@@ -212,6 +212,8 @@ export function createSocialPanel(parking,{onTicker}={}){
  const muted=p=>{const words=String(state.mute||'').split(',').map(s=>s.trim().toLowerCase()).filter(Boolean);if(!words.length)return false;const t=(p.text+' '+(p.quote?.text||'')).toLowerCase();return words.some(w=>t.includes(w));};
  const visibleKeys=()=>new Set(state.sources.filter(shownSrc).map(srcKey));
  const marked=key=>marks.some(m=>m.key===key);
+ // the account sync (account-sync.mjs) wrote the list
+ addEventListener('storage',e=>{if(e.key===MARKS){marks=load(MARKS,[]);paint();}});
  // 번역: only on a click. Hidden when the post is already in the chosen language (by script: Hangul, kana, Han, Latin).
  const SCRIPT={ko:/\p{Script=Hangul}/gu,en:/\p{Script=Latin}/gu,ja:/[\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Han}]/gu,'zh-CN':/\p{Script=Han}/gu,'zh-TW':/\p{Script=Han}/gu};
  const KANA=/[\p{Script=Hiragana}\p{Script=Katakana}]/u;

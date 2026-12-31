@@ -37,8 +37,8 @@ let last={s:null,r:null};
 async function pull(){
  const [a,b]=await Promise.all([bridge.lanSyncStatus(),bridge.relayState()]);
  last={s:a.ok?a.data:null,r:b.ok?b.data:null};
- const m=mood(last.s,last.r),pill=document.querySelector('#syncPill');
- if(pill){pill.className='syncpill '+m.cls;const t=pill.querySelector('#syncPillText');if(t)t.textContent=m.pill.trim();pill.title=l10n("menus.63090ac5af45")+m.text;}
+ const m=mood(last.s,last.r),account=!last.s?.linked&&window.pennyAccountSync?.pill?.(),p=account||m,pill=document.querySelector('#syncPill');
+ if(pill){pill.className='syncpill '+p.cls;const t=pill.querySelector('#syncPillText');if(t)t.textContent=p.pill.trim();pill.title=l10n("menus.63090ac5af45")+p.text;}
  return m;
 }
 document.addEventListener('click',e=>{if(e.target.closest&&e.target.closest('#syncPill'))window.pennyMobileSync?.open();});

@@ -6,7 +6,8 @@ import {bindReorderPreview,reorderKeys} from './reorder-preview.mjs';
 // Filter modes: 모두 포함 (every chosen tag) · 하나라도 (any) · 제외 (none of them).
 const KEY = 'desktop.symbolTags.v1';
 const CATALOG_KEY='desktop.symbolTagCatalog.v1';
-let catalog=(()=>{try{return new Set(JSON.parse(globalThis.localStorage?.getItem(CATALOG_KEY)||'[]').filter(t=>typeof t==='string').map(savedName));}catch{return new Set();}})();
+const readCatalog=()=>{try{return new Set(JSON.parse(globalThis.localStorage?.getItem(CATALOG_KEY)||'[]').filter(t=>typeof t==='string').map(savedName));}catch{return new Set();}};
+let catalog=readCatalog();
 function saveCatalog(){globalThis.localStorage?.setItem(CATALOG_KEY,JSON.stringify([...catalog]));}
 const MAX_TAG = 20;
 const ORDER_KEY='desktop.symbolTagOrder.v1';
@@ -30,7 +31,7 @@ let bookmarkSignature = '';
 
 function changed() { if (hasWindow) window.dispatchEvent(new Event('symbol-tags')); }
 function save() { try { globalThis.localStorage?.setItem(KEY, JSON.stringify(typed)); } catch(e) { typed=load();if(hasWindow)alert(l10n("ui.7f3d221d1852")+e.message); } changed(); }
-if (hasWindow) addEventListener('storage', e => { if (e.key === KEY) { typed = load(); changed(); } if(e.key===ORDER_KEY){tagOrder=readOrder();changed();} });
+if (hasWindow) addEventListener('storage', e => { if (e.key === KEY) { typed = load(); changed(); } if(e.key===ORDER_KEY){tagOrder=readOrder();changed();} if(e.key===CATALOG_KEY){catalog=readCatalog();changed();} });
 
 // Called by whichever window holds the bookmark list. Emits only when the groups really changed (no feedback loop).
 export function setBookmarkTags(items, names = {}) {
