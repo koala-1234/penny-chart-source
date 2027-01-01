@@ -1,6 +1,6 @@
 {
-  "owner": "",
-  "repo": "",
-  "publicKey": "",
-  "channel": "source"
+  "owner": "koala-1234",
+  "repo": "penny-chart",
+  "publicKey": "MCowBQYDK2VwAyEAbo5ZOGnGLbcR5DXLxwX22g3QTt79CyHywuVe09XTj3o=",
+  "channel": "release"
 }

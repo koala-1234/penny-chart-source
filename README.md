@@ -1,4 +1,4 @@
-# Penny Chart 4.2.0 (소스)
+# Penny Chart 4.2.1 (소스)
 
 주식·코인 차트 프로그램의 윈도우용 소스입니다. Tauri 2(Rust)와 JavaScript로 만들었습니다.
 
@@ -37,7 +37,7 @@ cargo tauri build --config ../pack/tauri.pack.json
 
 - 이동평균, RSI, MACD 같은 기본 지표만 들어 있습니다. 다른 지표는 Pine·JavaScript 코드나 애드온으로 추가합니다.
 - 휴대폰 연결용 중계 서버 주소가 비어 있습니다. 직접 운영하는 서버가 있으면 `PENNY_RELAY_URL` 환경 변수를 넣고 빌드합니다.
-- 앱 안 업데이트가 꺼져 있습니다(`update-config.json`).
+- 설치한 앱은 [공식 배포 저장소](https://github.com/koala-1234/penny-chart/releases)에서 새 버전을 확인합니다. 소스를 고쳐 직접 배포할 때는 `update-config.json`의 `owner`, `repo`, `publicKey`를 비우거나 자기 것으로 바꿔 주세요. 그대로 두면 고친 앱이 공식 버전으로 바뀔 수 있습니다.
 - API 키는 들어 있지 않습니다. 앱 설정에서 각자 넣습니다.
 
 ## 라이선스

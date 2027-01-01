@@ -39,9 +39,9 @@ function openDialog(){
  if(!dialog){dialog=document.createElement('dialog');dialog.id='updateDialog';dialog.innerHTML='<div class="ud-head"><strong>'+esc(t('updates.title'))+'</strong><button type="button" class="ud-x" aria-label="'+esc(t('updates.later'))+'">×</button></div><div class="ud-body"></div><div class="ud-foot"><button type="button" class="ud-later">'+esc(t('updates.later'))+'</button><button type="button" class="ud-skip">'+esc(t('updates.skip'))+'</button><button type="button" class="ud-act primary"></button></div>';document.body.append(dialog);
  dialog.querySelector('.ud-x').onclick=dialog.querySelector('.ud-later').onclick=()=>dialog.close();dialog.addEventListener('close',()=>{if(state?.version)deferred.add(state.version);});
  dialog.querySelector('.ud-skip').onclick=async()=>{actionBusy=true;paintDialog();try{const r=await api().updateSkip();if(!r.ok)throw Error(r.error.message);receive(r.data);dialog.close();}catch(e){state={...state,error:e.message};}finally{actionBusy=false;paintDialog();}};
- dialog.querySelector('.ud-act').onclick=async()=>{actionBusy=true;paintDialog();try{const r=await (api().updateApply?api().updateApply():state.status==='ready'?api().updateInstall():api().updateDownload());if(!r.ok)throw Error(r.error.message);if(!r.data?.installing&&!r.data?.dryRun)receive(r.data);}catch(e){state={...state,error:e.message};}finally{actionBusy=false;paintDialog();}};
+ dialog.querySelector('.ud-act').onclick=async()=>{actionBusy=true;paintDialog();try{const r=await (api().updateApply?api().updateApply():state.status==='ready'?api().updateInstall():api().updateDownload());if(!r.ok)throw Error(r.error.message);if(r.data?.installing)return;if(!r.data?.dryRun)receive(r.data);actionBusy=false;}catch(e){state={...state,error:e.message};actionBusy=false;}paintDialog();};
  }
- dialog.showModal();paintDialog();
+ if(!dialog.open)dialog.showModal();paintDialog();
 }
 export function initUpdateUI(){
  if(!api()?.onUpdateState)return;api().onUpdateState(receive);void api().updateState().then(r=>{if(r.ok)receive(r.data);});

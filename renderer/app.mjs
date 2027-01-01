@@ -214,6 +214,7 @@ window.resetChartView=(all=false)=>{const targets=all?grid?.cells()||[]:[grid?.a
 window.fitChartView=(all=false)=>{const targets=all?grid?.cells()||[]:[grid?.active()].filter(Boolean);for(const c of targets)bodyViews.get(c.widget)?.reset(true);window.desktopUI?.save();return targets.length>0;};
 
 document.querySelector('#creatorLink').onclick=()=>call('openLink',{id:'creator'});
+for(const a of document.querySelectorAll('#aboutLegal a[data-link]'))a.onclick=e=>{e.preventDefault();void call('openLink',{id:a.dataset.link});};
 
 window.repairEmptyChartViews=()=>{for(const c of grid?.cells()||[])viewportRepairs.get(c.widget)?.(true);};
 

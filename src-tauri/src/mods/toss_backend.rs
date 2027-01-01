@@ -1482,11 +1482,12 @@ fn register_internal(r: &mut Router) {
     });
 }
 
-const LINKS: [(&str, &str); 26] = [
+const LINKS: [(&str, &str); 28] = [
     ("creator", "https://x.com/dorytossy"), ("toss", "https://openapi.tossinvest.com/"), ("tossWts", "https://www.tossinvest.com/"), ("alpacaSignup", "https://app.alpaca.markets/signup"),
     ("alpacaKeys", "https://app.alpaca.markets/paper/dashboard/overview"), ("alpacaDocs", "https://docs.alpaca.markets/docs/about-market-data-api"), ("aaii", "https://www.aaii.com/sentimentsurvey/sent_results"),
     ("coinalyzeKey", "https://coinalyze.net/account/api-key/"), ("itickKey", "https://itick.org/register"), ("fredKey", "https://fredaccount.stlouisfed.org/apikeys"), ("tradytics", "https://tradytics.com/"), ("fmpKey", "https://site.financialmodelingprep.com/register"), ("dartKey", "https://opendart.fss.or.kr/uss/umt/EgovMberInsertView.do"),
     ("xaiKey", "https://console.x.ai/"), ("aiChatgpt", "https://chatgpt.com/"), ("aiClaude", "https://claude.ai/new"), ("aiGemini", "https://gemini.google.com/app"), ("aiGrok", "https://grok.com/"),
+    ("license", "https://github.com/koala-1234/penny-chart-source/blob/main/LICENSING.md"), ("source", "https://github.com/koala-1234/penny-chart-source"),
     ("aiPerplexity", "https://www.perplexity.ai/"), ("aiCopilot", "https://copilot.microsoft.com/"),
     ("breadthZbt", "https://articles.stockcharts.com/article/articles-arthurhill-2025-03-two-ways-to-use-the-zweig-brea-495/"),
     ("breadthMco", "https://chartschool.stockcharts.com/table-of-contents/market-indicators/mcclellan-oscillator"), ("breadthHo", "https://en.wikipedia.org/wiki/Hindenburg_Omen"),
